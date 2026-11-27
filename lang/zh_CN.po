@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WiiFin\n"
 "Report-Msgid-Bugs-To: https://github.com/fabienmillet/WiiFin/issues\n"
-"POT-Creation-Date: 2026-11-27 21:38+0100\n"
+"POT-Creation-Date: 2026-11-29 16:12+0100\n"
 "PO-Revision-Date: 2026-10-11 02:59+0200\n"
 "Last-Translator: WiiFin\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -21,7 +21,7 @@ msgid "Retry"
 msgstr "重试"
 
 #: source/core/App.cpp:94 source/core/App.cpp:470
-#: source/player/PlayerView.cpp:599 source/ui/ConnectView.cpp:601
+#: source/player/PlayerView.cpp:698 source/ui/ConnectView.cpp:601
 #: source/ui/ConnectView.cpp:703 source/ui/ConnectView.cpp:764
 #: source/ui/LibraryDetail.cpp:443 source/ui/LibraryHome.cpp:384
 #: source/ui/LibraryHome.cpp:426 source/ui/LibraryHome.cpp:493
@@ -218,7 +218,8 @@ msgstr "确认"
 msgid "Close"
 msgstr "关闭"
 
-#: source/core/HomeMenu.cpp:195 source/ui/SettingsView.cpp:347
+#: source/core/HomeMenu.cpp:195 source/player/PlayerView.cpp:316
+#: source/player/PlayerView.cpp:889 source/ui/SettingsView.cpp:347
 msgid "Reset"
 msgstr "重置"
 
@@ -260,14 +261,14 @@ msgid "Loading subtitles..."
 msgstr "字幕加载中..."
 
 #: source/core/PlaySession.cpp:237 source/core/PlaySession.cpp:268
-#: source/core/PlaySession.cpp:740 source/player/PlayerView.cpp:582
+#: source/core/PlaySession.cpp:740 source/player/PlayerView.cpp:681
 #: source/ui/LibraryView.cpp:1475 source/ui/MusicPlayerView.cpp:911
 msgid "Loading..."
 msgstr "加载中..."
 
 #: source/core/PlaySession.cpp:385 source/core/PlaySession.cpp:547
 #: source/core/PlaySession.cpp:558 source/core/PlaySession.cpp:593
-#: source/core/PlaySession.cpp:628 source/core/PlaySession.cpp:840
+#: source/core/PlaySession.cpp:628 source/core/PlaySession.cpp:841
 msgid "Stopping..."
 msgstr "正在停止..."
 
@@ -295,8 +296,8 @@ msgstr "下一首播放 / 加入队列：仅限音乐"
 msgid "Loading next episode..."
 msgstr "正在加载下一集..."
 
-#: source/core/PlaySession.cpp:564 source/player/PlayerView.cpp:468
-#: source/player/PlayerView.cpp:500 source/ui/LibraryHome.cpp:380
+#: source/core/PlaySession.cpp:564 source/player/PlayerView.cpp:566
+#: source/player/PlayerView.cpp:598 source/ui/LibraryHome.cpp:380
 msgid "No next episode"
 msgstr "没有下一集"
 
@@ -304,17 +305,17 @@ msgstr "没有下一集"
 msgid "Loading previous episode..."
 msgstr "正在加载上一集..."
 
-#: source/core/PlaySession.cpp:568 source/player/PlayerView.cpp:461
-#: source/player/PlayerView.cpp:503
+#: source/core/PlaySession.cpp:568 source/player/PlayerView.cpp:559
+#: source/player/PlayerView.cpp:601
 msgid "No previous episode"
 msgstr "没有上一集"
 
-#: source/core/PlaySession.cpp:570 source/player/PlayerView.cpp:497
+#: source/core/PlaySession.cpp:570 source/player/PlayerView.cpp:595
 #: source/ui/MusicPlayerView.cpp:1091
 msgid "Volume +"
 msgstr "音量 +"
 
-#: source/core/PlaySession.cpp:571 source/player/PlayerView.cpp:498
+#: source/core/PlaySession.cpp:571 source/player/PlayerView.cpp:596
 #: source/ui/MusicPlayerView.cpp:1092
 msgid "Volume -"
 msgstr "音量 -"
@@ -372,20 +373,20 @@ msgstr "服务器无响应：%s"
 msgid "Loading episode..."
 msgstr "正在加载剧集..."
 
-#: source/core/PlaySession.cpp:850
+#: source/core/PlaySession.cpp:851
 #, c-format
 msgid "Server says: %s"
 msgstr "服务器消息：%s"
 
-#: source/core/PlaySession.cpp:853
+#: source/core/PlaySession.cpp:854
 msgid "Details are in wiifin.log on the SD card."
 msgstr "详情见SD卡上的 wiifin.log。"
 
-#: source/core/PlaySession.cpp:856 source/core/PlaySession.cpp:859
+#: source/core/PlaySession.cpp:857 source/core/PlaySession.cpp:860
 msgid "Can't play this video"
 msgstr "无法播放此视频"
 
-#: source/core/PlaySession.cpp:857
+#: source/core/PlaySession.cpp:858
 msgid "Check the server's FFmpeg log (Dashboard > Logs)."
 msgstr "请查看服务器的 FFmpeg 日志（控制台 > 日志）。"
 
@@ -480,51 +481,79 @@ msgstr "跳过片头"
 msgid "Off"
 msgstr "关闭"
 
-#: source/player/PlayerView.cpp:340
+#: source/player/PlayerView.cpp:318
+msgid "0.1 s"
+msgstr "0.1 秒"
+
+#: source/player/PlayerView.cpp:318
+msgid "Previous line"
+msgstr "上一行"
+
+#: source/player/PlayerView.cpp:319
+msgid "Next line"
+msgstr "下一行"
+
+#: source/player/PlayerView.cpp:353
+msgid "No next line"
+msgstr "没有下一行"
+
+#: source/player/PlayerView.cpp:353
+msgid "No previous line"
+msgstr "没有上一行"
+
+#: source/player/PlayerView.cpp:403
 msgid "Zoom: fill the screen"
 msgstr "缩放：填满屏幕"
 
-#: source/player/PlayerView.cpp:340
+#: source/player/PlayerView.cpp:403
 msgid "Zoom: whole picture"
 msgstr "缩放：完整画面"
 
-#: source/player/PlayerView.cpp:508
+#: source/player/PlayerView.cpp:606
 msgid "No other audio track"
 msgstr "没有其他音轨"
 
-#: source/player/PlayerView.cpp:512
+#: source/player/PlayerView.cpp:610
 msgid "No subtitles available"
 msgstr "没有可用字幕"
 
-#: source/player/PlayerView.cpp:580
+#: source/player/PlayerView.cpp:679
 #, c-format
 msgid "Buffering... %d%%"
 msgstr "缓冲中... %d%%"
 
-#: source/player/PlayerView.cpp:581
+#: source/player/PlayerView.cpp:680
 msgid "Buffering..."
 msgstr "缓冲中..."
 
-#: source/player/PlayerView.cpp:598
+#: source/player/PlayerView.cpp:697
 msgid "Zoom"
 msgstr "缩放"
 
-#: source/player/PlayerView.cpp:599 source/ui/LibraryDetail.cpp:422
+#: source/player/PlayerView.cpp:698 source/ui/LibraryDetail.cpp:422
 msgid "Audio"
 msgstr "音频"
 
-#: source/player/PlayerView.cpp:599 source/player/PlayerView.cpp:738
+#: source/player/PlayerView.cpp:698 source/player/PlayerView.cpp:837
 #: source/ui/LibraryDetail.cpp:422
 msgid "Subtitles"
 msgstr "字幕"
 
-#: source/player/PlayerView.cpp:738
+#: source/player/PlayerView.cpp:837
 msgid "Audio track"
 msgstr "音轨"
 
-#: source/player/PlayerView.cpp:753
+#: source/player/PlayerView.cpp:852
 msgid "✓ Current"
 msgstr "✓ 当前"
+
+#: source/player/PlayerView.cpp:859
+msgid "Picture subtitles: no delay to set"
+msgstr "图片字幕无法调整延迟"
+
+#: source/player/PlayerView.cpp:871 source/player/PlayerView.cpp:872
+msgid "Delay"
+msgstr "字幕延迟"
 
 #: source/ui/BrowseHome.cpp:44
 msgid "browse"
