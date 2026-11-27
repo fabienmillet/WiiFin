@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WiiFin\n"
 "Report-Msgid-Bugs-To: https://github.com/fabienmillet/WiiFin/issues\n"
-"POT-Creation-Date: 2026-11-29 17:35+0100\n"
+"POT-Creation-Date: 2026-11-29 18:02+0100\n"
 "PO-Revision-Date: 2026-10-11 02:59+0200\n"
 "Last-Translator: WiiFin\n"
 "Language-Team: Korean\n"
@@ -24,20 +24,21 @@ msgstr "다시 시도"
 #: source/core/App.cpp:94 source/core/App.cpp:470
 #: source/player/PlayerView.cpp:699 source/ui/ConnectView.cpp:601
 #: source/ui/ConnectView.cpp:703 source/ui/ConnectView.cpp:764
-#: source/ui/LibraryDetail.cpp:443 source/ui/LibraryGuide.cpp:343
-#: source/ui/LibraryHome.cpp:384 source/ui/LibraryHome.cpp:426
-#: source/ui/LibraryHome.cpp:493 source/ui/LibraryItems.cpp:603
-#: source/ui/LibraryItems.cpp:611 source/ui/LibraryItems.cpp:680
-#: source/ui/LibraryItems.cpp:692 source/ui/LibraryMusic.cpp:135
-#: source/ui/LibraryPhotos.cpp:226 source/ui/LibraryScenes.cpp:113
-#: source/ui/LibrarySearch.cpp:194 source/ui/LibrarySearch.cpp:264
-#: source/ui/LibraryShows.cpp:270 source/ui/LibraryShows.cpp:275
-#: source/ui/LibraryShows.cpp:373 source/ui/LibrarySpecials.cpp:185
-#: source/ui/LibrarySuggestions.cpp:333 source/ui/LibrarySuggestions.cpp:360
-#: source/ui/LibrarySuggestions.cpp:379 source/ui/LibrarySuggestions.cpp:428
-#: source/ui/LibraryView.cpp:1556 source/ui/MusicPlayerView.cpp:931
-#: source/ui/PinPad.cpp:103 source/ui/ProfileView.cpp:188
-#: source/ui/SettingsView.cpp:157 source/ui/SettingsView.cpp:640
+#: source/ui/LibraryDetail.cpp:482 source/ui/LibraryFlix.cpp:222
+#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryHome.cpp:384
+#: source/ui/LibraryHome.cpp:426 source/ui/LibraryHome.cpp:493
+#: source/ui/LibraryItems.cpp:603 source/ui/LibraryItems.cpp:611
+#: source/ui/LibraryItems.cpp:680 source/ui/LibraryItems.cpp:692
+#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryPhotos.cpp:226
+#: source/ui/LibraryScenes.cpp:113 source/ui/LibrarySearch.cpp:194
+#: source/ui/LibrarySearch.cpp:264 source/ui/LibraryShows.cpp:271
+#: source/ui/LibraryShows.cpp:276 source/ui/LibraryShows.cpp:375
+#: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:333
+#: source/ui/LibrarySuggestions.cpp:360 source/ui/LibrarySuggestions.cpp:379
+#: source/ui/LibrarySuggestions.cpp:428 source/ui/LibraryView.cpp:1562
+#: source/ui/MusicPlayerView.cpp:931 source/ui/PinPad.cpp:103
+#: source/ui/ProfileView.cpp:188 source/ui/SettingsView.cpp:157
+#: source/ui/SettingsView.cpp:640
 msgid "Back"
 msgstr "뒤로"
 
@@ -73,9 +74,9 @@ msgstr "나중에"
 #: source/core/App.cpp:424 source/core/App.cpp:775
 #: source/core/AppProfiles.cpp:162 source/ui/ConnectView.cpp:600
 #: source/ui/ConnectView.cpp:702 source/ui/ConnectView.cpp:763
-#: source/ui/LibraryDetail.cpp:189 source/ui/LibraryHome.cpp:492
-#: source/ui/LibraryShows.cpp:275 source/ui/LibrarySuggestions.cpp:360
-#: source/ui/MusicPlayerView.cpp:930
+#: source/ui/LibraryDetail.cpp:216 source/ui/LibraryFlix.cpp:223
+#: source/ui/LibraryHome.cpp:492 source/ui/LibraryShows.cpp:276
+#: source/ui/LibrarySuggestions.cpp:360 source/ui/MusicPlayerView.cpp:930
 msgid "Select"
 msgstr "선택"
 
@@ -211,11 +212,11 @@ msgstr "라이브러리 보기 선택"
 msgid "HOME Menu"
 msgstr "HOME 메뉴"
 
-#: source/core/HomeMenu.cpp:183 source/ui/LibraryDetail.cpp:189
+#: source/core/HomeMenu.cpp:183 source/ui/LibraryDetail.cpp:216
 msgid "Confirm"
 msgstr "확인"
 
-#: source/core/HomeMenu.cpp:184 source/ui/LibraryDetail.cpp:477
+#: source/core/HomeMenu.cpp:184 source/ui/LibraryDetail.cpp:516
 #: source/ui/MusicPlayerView.cpp:927
 msgid "Close"
 msgstr "닫기"
@@ -264,7 +265,7 @@ msgstr "자막 불러오는 중..."
 
 #: source/core/PlaySession.cpp:242 source/core/PlaySession.cpp:273
 #: source/core/PlaySession.cpp:747 source/player/PlayerView.cpp:682
-#: source/ui/LibraryView.cpp:1520 source/ui/MusicPlayerView.cpp:911
+#: source/ui/LibraryView.cpp:1526 source/ui/MusicPlayerView.cpp:911
 msgid "Loading..."
 msgstr "불러오는 중..."
 
@@ -479,7 +480,7 @@ msgstr "크레딧 건너뛰기"
 msgid "Skip intro"
 msgstr "인트로 건너뛰기"
 
-#: source/player/PlayerView.cpp:286 source/ui/LibraryDetail.cpp:431
+#: source/player/PlayerView.cpp:286 source/ui/LibraryDetail.cpp:467
 msgid "Off"
 msgstr "없음"
 
@@ -532,12 +533,12 @@ msgstr "버퍼링 중..."
 msgid "Zoom"
 msgstr "줌"
 
-#: source/player/PlayerView.cpp:699 source/ui/LibraryDetail.cpp:422
+#: source/player/PlayerView.cpp:699 source/ui/LibraryDetail.cpp:458
 msgid "Audio"
 msgstr "오디오"
 
 #: source/player/PlayerView.cpp:699 source/player/PlayerView.cpp:841
-#: source/ui/LibraryDetail.cpp:422
+#: source/ui/LibraryDetail.cpp:458
 msgid "Subtitles"
 msgstr "자막"
 
@@ -644,13 +645,13 @@ msgid "%d episodes"
 msgstr "총 %d화"
 
 #. TRANSLATORS: how many seasons a series has
-#: source/ui/BrowseHome.cpp:742 source/ui/LibraryShows.cpp:209
+#: source/ui/BrowseHome.cpp:742 source/ui/LibraryShows.cpp:210
 #, c-format
 msgid "%d season"
 msgstr "%d개 시즌"
 
 #: source/ui/BrowseHome.cpp:742 source/ui/LibraryItems.cpp:555
-#: source/ui/LibraryShows.cpp:209
+#: source/ui/LibraryShows.cpp:210
 #, c-format
 msgid "%d seasons"
 msgstr "%d개 시즌"
@@ -848,7 +849,7 @@ msgstr "승인됨! 로그인 중..."
 msgid "Error. Press A to retry."
 msgstr "오류. A를 눌러 다시 시도하세요."
 
-#: source/ui/ConnectView.cpp:703 source/ui/LibraryDetail.cpp:189
+#: source/ui/ConnectView.cpp:703 source/ui/LibraryDetail.cpp:216
 #: source/ui/ProfileView.cpp:180 source/ui/ProfileView.cpp:184
 msgid "Cancel"
 msgstr "취소"
@@ -902,117 +903,124 @@ msgstr "스페이스"
 msgid "← Delete"
 msgstr "← 삭제"
 
-#: source/ui/LibraryDetail.cpp:167
+#: source/ui/LibraryDetail.cpp:194
 msgid "Resume playback?"
 msgstr "이어서 재생하시겠습니까?"
 
 #. TRANSLATORS: under "Resume playback?": where it stopped, h:mm:ss or m:ss
-#: source/ui/LibraryDetail.cpp:173
+#: source/ui/LibraryDetail.cpp:200
 #, c-format
 msgid "at %d:%02d:%02d"
 msgstr "%d:%02d:%02d부터"
 
-#: source/ui/LibraryDetail.cpp:174
+#: source/ui/LibraryDetail.cpp:201
 #, c-format
 msgid "at %d:%02d"
 msgstr "%d:%02d부터"
 
-#: source/ui/LibraryDetail.cpp:179
+#: source/ui/LibraryDetail.cpp:206
 msgid "Continue"
 msgstr "이어서 재생"
 
-#: source/ui/LibraryDetail.cpp:179
+#: source/ui/LibraryDetail.cpp:206
 msgid "From Start"
 msgstr "처음부터"
 
-#: source/ui/LibraryDetail.cpp:234 source/ui/LibraryDetail.cpp:443
-#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryItems.cpp:611
-#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryScenes.cpp:113
-#: source/ui/LibraryShows.cpp:270 source/ui/MusicPlayerView.cpp:926
+#: source/ui/LibraryDetail.cpp:263 source/ui/LibraryDetail.cpp:481
+#: source/ui/LibraryFlix.cpp:266 source/ui/LibraryGuide.cpp:343
+#: source/ui/LibraryItems.cpp:611 source/ui/LibraryMusic.cpp:135
+#: source/ui/LibraryScenes.cpp:113 source/ui/LibraryShows.cpp:271
+#: source/ui/MusicPlayerView.cpp:926
 msgid "Play"
 msgstr "재생"
 
-#: source/ui/LibraryDetail.cpp:261
+#: source/ui/LibraryDetail.cpp:290 source/ui/LibraryFlix.cpp:42
 #, c-format
 msgid "%ds"
 msgstr "%d초"
 
-#: source/ui/LibraryDetail.cpp:267 source/ui/LibraryDetail.cpp:445
-#: source/ui/LibraryShows.cpp:374 source/ui/LibrarySort.cpp:15
+#: source/ui/LibraryDetail.cpp:296 source/ui/LibraryDetail.cpp:484
+#: source/ui/LibraryFlix.cpp:45 source/ui/LibraryFlix.cpp:223
+#: source/ui/LibraryShows.cpp:376 source/ui/LibrarySort.cpp:15
 msgid "Watched"
 msgstr "시청함"
 
 #. TRANSLATORS: hours and minutes into the video, then how much of it is watched
-#: source/ui/LibraryDetail.cpp:287
+#: source/ui/LibraryDetail.cpp:316 source/ui/LibraryFlix.cpp:203
+#: source/ui/LibraryFlix.cpp:287
 #, c-format
 msgid "Resume at %dh%02d (%d%%)"
 msgstr "%d시간 %02d분부터 재개 (%d%%)"
 
-#: source/ui/LibraryDetail.cpp:288
+#: source/ui/LibraryDetail.cpp:317 source/ui/LibraryFlix.cpp:204
+#: source/ui/LibraryFlix.cpp:288
 #, c-format
 msgid "Resume at %dmin (%d%%)"
 msgstr "%d분부터 재개 (%d%%)"
 
-#: source/ui/LibraryDetail.cpp:317
+#: source/ui/LibraryDetail.cpp:346 source/ui/LibraryFlix.cpp:334
 msgid "Read more"
 msgstr "더 보기"
 
-#: source/ui/LibraryDetail.cpp:327
+#: source/ui/LibraryDetail.cpp:356 source/ui/LibraryFlix.cpp:338
 msgid "Cast & crew"
 msgstr "출연진 및 제작진"
 
-#: source/ui/LibraryDetail.cpp:341
+#: source/ui/LibraryDetail.cpp:370
 msgid "(director)"
 msgstr "(감독)"
 
-#: source/ui/LibraryDetail.cpp:406
+#: source/ui/LibraryDetail.cpp:442
 #, c-format
 msgid "%d chapters"
 msgstr "%d개 챕터"
 
-#: source/ui/LibraryDetail.cpp:408 source/ui/LibraryDetail.cpp:443
+#: source/ui/LibraryDetail.cpp:444 source/ui/LibraryDetail.cpp:481
 #: source/ui/LibraryScenes.cpp:79 source/ui/LibrarySpecials.cpp:25
 msgid "Scenes"
 msgstr "장면"
 
-#: source/ui/LibraryDetail.cpp:422
+#: source/ui/LibraryDetail.cpp:458
 msgid "Version"
 msgstr "버전"
 
-#: source/ui/LibraryDetail.cpp:444 source/ui/LibraryShows.cpp:252
-#: source/ui/LibraryShows.cpp:271 source/ui/LibraryShows.cpp:276
+#: source/ui/LibraryDetail.cpp:480 source/ui/LibraryDetail.cpp:483
+#: source/ui/LibraryFlix.cpp:273 source/ui/LibraryShows.cpp:253
+#: source/ui/LibraryShows.cpp:272 source/ui/LibraryShows.cpp:277
 msgid "Favorite"
 msgstr "즐겨찾기"
 
-#: source/ui/LibraryDetail.cpp:444 source/ui/LibraryShows.cpp:271
-#: source/ui/LibraryShows.cpp:276
+#: source/ui/LibraryDetail.cpp:480 source/ui/LibraryDetail.cpp:483
+#: source/ui/LibraryFlix.cpp:273 source/ui/LibraryShows.cpp:272
+#: source/ui/LibraryShows.cpp:277
 msgid "Unfavorite"
 msgstr "즐겨찾기 해제"
 
-#: source/ui/LibraryDetail.cpp:445 source/ui/LibraryShows.cpp:374
+#: source/ui/LibraryDetail.cpp:484 source/ui/LibraryFlix.cpp:223
+#: source/ui/LibraryShows.cpp:376
 msgid "Unwatched"
 msgstr "미시청"
 
 #. TRANSLATORS: an episode's page: 2 opens its series' seasons
-#: source/ui/LibraryDetail.cpp:447 source/ui/LibrarySpecials.cpp:43
+#: source/ui/LibraryDetail.cpp:486 source/ui/LibrarySpecials.cpp:43
 msgid "Extras"
 msgstr "부가 영상"
 
 #. TRANSLATORS: at the bottom of a series' page: Down shows its seasons
-#: source/ui/LibraryDetail.cpp:447 source/ui/LibraryShows.cpp:243
-#: source/ui/LibraryShows.cpp:271
+#: source/ui/LibraryDetail.cpp:486 source/ui/LibraryShows.cpp:244
+#: source/ui/LibraryShows.cpp:272
 msgid "Seasons"
 msgstr "시즌"
 
-#: source/ui/LibraryDetail.cpp:448 source/ui/SettingsView.cpp:639
+#: source/ui/LibraryDetail.cpp:487 source/ui/SettingsView.cpp:639
 msgid "Change"
 msgstr "변경"
 
-#: source/ui/LibraryDetail.cpp:448
+#: source/ui/LibraryDetail.cpp:487
 msgid "Focus"
 msgstr "이동"
 
-#: source/ui/LibraryDetail.cpp:477
+#: source/ui/LibraryDetail.cpp:516
 msgid "Scroll"
 msgstr "스크롤"
 
@@ -1061,6 +1069,35 @@ msgstr "노래"
 #: source/ui/LibraryDraw.cpp:183
 msgid "Activity"
 msgstr "활동"
+
+#. TRANSLATORS: the Flix theme's episode card: its place in the season
+#: source/ui/LibraryFlix.cpp:181
+#, c-format
+msgid "episode %d / %d"
+msgstr "에피소드 %d / %d"
+
+#. TRANSLATORS: season and episode numbers before an episode's name (S1:E9)
+#: source/ui/LibraryFlix.cpp:188
+#, c-format
+msgid "S%d:E%d"
+msgstr "S%d:E%d"
+
+#: source/ui/LibraryFlix.cpp:222 source/ui/LibraryGuide.cpp:343
+#: source/ui/LibraryShows.cpp:375 source/ui/LibrarySpecials.cpp:185
+msgid "Details"
+msgstr "상세 정보"
+
+#: source/ui/LibraryFlix.cpp:222 source/ui/LibraryItems.cpp:604
+#: source/ui/LibraryItems.cpp:693 source/ui/LibraryMusic.cpp:135
+#: source/ui/LibraryShows.cpp:271 source/ui/LibraryShows.cpp:276
+#: source/ui/LibraryShows.cpp:375 source/ui/MusicPlayerView.cpp:926
+msgid "Shuffle"
+msgstr "셔플"
+
+#. TRANSLATORS: the Flix theme's big button when the video has a resume point
+#: source/ui/LibraryFlix.cpp:266
+msgid "Resume"
+msgstr "이어 보기"
 
 #. TRANSLATORS: after the time on the 12-hour clock, keep it short
 #: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
@@ -1111,11 +1148,6 @@ msgstr "편성 정보가 없습니다"
 #: source/ui/LibraryGuide.cpp:330
 msgid "On now"
 msgstr "방송 중"
-
-#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryShows.cpp:373
-#: source/ui/LibrarySpecials.cpp:185
-msgid "Details"
-msgstr "상세 정보"
 
 #: source/ui/LibraryGuide.cpp:344 source/ui/LibraryItems.cpp:612
 #: source/ui/LibraryItems.cpp:615 source/ui/LibraryItems.cpp:618
@@ -1205,13 +1237,6 @@ msgstr "방송 중: %s"
 #, c-format
 msgid "Next: %s at %s"
 msgstr "다음: %s (%s)"
-
-#: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:693
-#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryShows.cpp:270
-#: source/ui/LibraryShows.cpp:275 source/ui/LibraryShows.cpp:373
-#: source/ui/MusicPlayerView.cpp:926
-msgid "Shuffle"
-msgstr "셔플"
 
 #: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:680
 #: source/ui/LibraryItems.cpp:693
@@ -1308,17 +1333,17 @@ msgid "New search"
 msgstr "새 검색"
 
 #. TRANSLATORS: under the series' poster: A on it plays the first episode
-#: source/ui/LibraryShows.cpp:191
+#: source/ui/LibraryShows.cpp:192
 msgid "Play from the start"
 msgstr "처음부터 재생"
 
 #. TRANSLATORS: before the series' actors' names
-#: source/ui/LibraryShows.cpp:235
+#: source/ui/LibraryShows.cpp:236
 msgid "With"
 msgstr "출연"
 
 #. TRANSLATORS: E = episode, its number in the season
-#: source/ui/LibraryShows.cpp:358
+#: source/ui/LibraryShows.cpp:360
 #, c-format
 msgid "E%02d"
 msgstr "E%02d"
@@ -1464,7 +1489,7 @@ msgstr "부가 영상"
 msgid "No special features"
 msgstr "부가 영상 없음"
 
-#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1025
+#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1029
 msgid "Special Features"
 msgstr "부가 영상"
 
@@ -1570,19 +1595,19 @@ msgstr "혼합"
 msgid "MEDIA"
 msgstr "미디어"
 
-#: source/ui/LibraryView.cpp:649
+#: source/ui/LibraryView.cpp:653
 msgid "No library found"
 msgstr "라이브러리를 찾지 못했습니다"
 
-#: source/ui/LibraryView.cpp:790
+#: source/ui/LibraryView.cpp:794
 msgid "Collections unavailable"
 msgstr "컬렉션을 사용할 수 없습니다"
 
-#: source/ui/LibraryView.cpp:804 source/ui/LibraryView.cpp:817
+#: source/ui/LibraryView.cpp:808 source/ui/LibraryView.cpp:821
 msgid "Favorites unavailable"
 msgstr "즐겨찾기를 사용할 수 없습니다"
 
-#: source/ui/LibraryView.cpp:1552
+#: source/ui/LibraryView.cpp:1558
 msgid "Error"
 msgstr "오류"
 
