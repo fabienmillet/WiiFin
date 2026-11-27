@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WiiFin\n"
 "Report-Msgid-Bugs-To: https://github.com/fabienmillet/WiiFin/issues\n"
-"POT-Creation-Date: 2026-11-29 17:35+0100\n"
+"POT-Creation-Date: 2026-11-29 18:02+0100\n"
 "PO-Revision-Date: 2026-10-10 23:29+0200\n"
 "Last-Translator: WiiFin\n"
 "Language-Team: French\n"
@@ -24,20 +24,21 @@ msgstr "Réessayer"
 #: source/core/App.cpp:94 source/core/App.cpp:470
 #: source/player/PlayerView.cpp:699 source/ui/ConnectView.cpp:601
 #: source/ui/ConnectView.cpp:703 source/ui/ConnectView.cpp:764
-#: source/ui/LibraryDetail.cpp:443 source/ui/LibraryGuide.cpp:343
-#: source/ui/LibraryHome.cpp:384 source/ui/LibraryHome.cpp:426
-#: source/ui/LibraryHome.cpp:493 source/ui/LibraryItems.cpp:603
-#: source/ui/LibraryItems.cpp:611 source/ui/LibraryItems.cpp:680
-#: source/ui/LibraryItems.cpp:692 source/ui/LibraryMusic.cpp:135
-#: source/ui/LibraryPhotos.cpp:226 source/ui/LibraryScenes.cpp:113
-#: source/ui/LibrarySearch.cpp:194 source/ui/LibrarySearch.cpp:264
-#: source/ui/LibraryShows.cpp:270 source/ui/LibraryShows.cpp:275
-#: source/ui/LibraryShows.cpp:373 source/ui/LibrarySpecials.cpp:185
-#: source/ui/LibrarySuggestions.cpp:333 source/ui/LibrarySuggestions.cpp:360
-#: source/ui/LibrarySuggestions.cpp:379 source/ui/LibrarySuggestions.cpp:428
-#: source/ui/LibraryView.cpp:1556 source/ui/MusicPlayerView.cpp:931
-#: source/ui/PinPad.cpp:103 source/ui/ProfileView.cpp:188
-#: source/ui/SettingsView.cpp:157 source/ui/SettingsView.cpp:640
+#: source/ui/LibraryDetail.cpp:482 source/ui/LibraryFlix.cpp:222
+#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryHome.cpp:384
+#: source/ui/LibraryHome.cpp:426 source/ui/LibraryHome.cpp:493
+#: source/ui/LibraryItems.cpp:603 source/ui/LibraryItems.cpp:611
+#: source/ui/LibraryItems.cpp:680 source/ui/LibraryItems.cpp:692
+#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryPhotos.cpp:226
+#: source/ui/LibraryScenes.cpp:113 source/ui/LibrarySearch.cpp:194
+#: source/ui/LibrarySearch.cpp:264 source/ui/LibraryShows.cpp:271
+#: source/ui/LibraryShows.cpp:276 source/ui/LibraryShows.cpp:375
+#: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:333
+#: source/ui/LibrarySuggestions.cpp:360 source/ui/LibrarySuggestions.cpp:379
+#: source/ui/LibrarySuggestions.cpp:428 source/ui/LibraryView.cpp:1562
+#: source/ui/MusicPlayerView.cpp:931 source/ui/PinPad.cpp:103
+#: source/ui/ProfileView.cpp:188 source/ui/SettingsView.cpp:157
+#: source/ui/SettingsView.cpp:640
 msgid "Back"
 msgstr "Retour"
 
@@ -73,9 +74,9 @@ msgstr "Plus tard"
 #: source/core/App.cpp:424 source/core/App.cpp:775
 #: source/core/AppProfiles.cpp:162 source/ui/ConnectView.cpp:600
 #: source/ui/ConnectView.cpp:702 source/ui/ConnectView.cpp:763
-#: source/ui/LibraryDetail.cpp:189 source/ui/LibraryHome.cpp:492
-#: source/ui/LibraryShows.cpp:275 source/ui/LibrarySuggestions.cpp:360
-#: source/ui/MusicPlayerView.cpp:930
+#: source/ui/LibraryDetail.cpp:216 source/ui/LibraryFlix.cpp:223
+#: source/ui/LibraryHome.cpp:492 source/ui/LibraryShows.cpp:276
+#: source/ui/LibrarySuggestions.cpp:360 source/ui/MusicPlayerView.cpp:930
 msgid "Select"
 msgstr "Choisir"
 
@@ -211,11 +212,11 @@ msgstr "Quelle vue des médiathèques ?"
 msgid "HOME Menu"
 msgstr "Menu HOME"
 
-#: source/core/HomeMenu.cpp:183 source/ui/LibraryDetail.cpp:189
+#: source/core/HomeMenu.cpp:183 source/ui/LibraryDetail.cpp:216
 msgid "Confirm"
 msgstr "Confirmer"
 
-#: source/core/HomeMenu.cpp:184 source/ui/LibraryDetail.cpp:477
+#: source/core/HomeMenu.cpp:184 source/ui/LibraryDetail.cpp:516
 #: source/ui/MusicPlayerView.cpp:927
 msgid "Close"
 msgstr "Fermer"
@@ -264,7 +265,7 @@ msgstr "Chargement des sous-titres..."
 
 #: source/core/PlaySession.cpp:242 source/core/PlaySession.cpp:273
 #: source/core/PlaySession.cpp:747 source/player/PlayerView.cpp:682
-#: source/ui/LibraryView.cpp:1520 source/ui/MusicPlayerView.cpp:911
+#: source/ui/LibraryView.cpp:1526 source/ui/MusicPlayerView.cpp:911
 msgid "Loading..."
 msgstr "Chargement..."
 
@@ -479,7 +480,7 @@ msgstr "Passer le générique"
 msgid "Skip intro"
 msgstr "Passer l'intro"
 
-#: source/player/PlayerView.cpp:286 source/ui/LibraryDetail.cpp:431
+#: source/player/PlayerView.cpp:286 source/ui/LibraryDetail.cpp:467
 msgid "Off"
 msgstr "Aucun"
 
@@ -532,12 +533,12 @@ msgstr "Mise en mémoire..."
 msgid "Zoom"
 msgstr "Zoom"
 
-#: source/player/PlayerView.cpp:699 source/ui/LibraryDetail.cpp:422
+#: source/player/PlayerView.cpp:699 source/ui/LibraryDetail.cpp:458
 msgid "Audio"
 msgstr "Audio"
 
 #: source/player/PlayerView.cpp:699 source/player/PlayerView.cpp:841
-#: source/ui/LibraryDetail.cpp:422
+#: source/ui/LibraryDetail.cpp:458
 msgid "Subtitles"
 msgstr "Sous-titres"
 
@@ -644,13 +645,13 @@ msgid "%d episodes"
 msgstr "%d épisodes"
 
 #. TRANSLATORS: how many seasons a series has
-#: source/ui/BrowseHome.cpp:742 source/ui/LibraryShows.cpp:209
+#: source/ui/BrowseHome.cpp:742 source/ui/LibraryShows.cpp:210
 #, c-format
 msgid "%d season"
 msgstr "%d saison"
 
 #: source/ui/BrowseHome.cpp:742 source/ui/LibraryItems.cpp:555
-#: source/ui/LibraryShows.cpp:209
+#: source/ui/LibraryShows.cpp:210
 #, c-format
 msgid "%d seasons"
 msgstr "%d saisons"
@@ -848,7 +849,7 @@ msgstr "Approuvé ! Connexion..."
 msgid "Error. Press A to retry."
 msgstr "Erreur. Appuyez sur A pour réessayer."
 
-#: source/ui/ConnectView.cpp:703 source/ui/LibraryDetail.cpp:189
+#: source/ui/ConnectView.cpp:703 source/ui/LibraryDetail.cpp:216
 #: source/ui/ProfileView.cpp:180 source/ui/ProfileView.cpp:184
 msgid "Cancel"
 msgstr "Annuler"
@@ -902,117 +903,124 @@ msgstr "Espace"
 msgid "← Delete"
 msgstr "← Effacer"
 
-#: source/ui/LibraryDetail.cpp:167
+#: source/ui/LibraryDetail.cpp:194
 msgid "Resume playback?"
 msgstr "Reprendre la lecture ?"
 
 #. TRANSLATORS: under "Resume playback?": where it stopped, h:mm:ss or m:ss
-#: source/ui/LibraryDetail.cpp:173
+#: source/ui/LibraryDetail.cpp:200
 #, c-format
 msgid "at %d:%02d:%02d"
 msgstr "à %d:%02d:%02d"
 
-#: source/ui/LibraryDetail.cpp:174
+#: source/ui/LibraryDetail.cpp:201
 #, c-format
 msgid "at %d:%02d"
 msgstr "à %d:%02d"
 
-#: source/ui/LibraryDetail.cpp:179
+#: source/ui/LibraryDetail.cpp:206
 msgid "Continue"
 msgstr "Reprendre"
 
-#: source/ui/LibraryDetail.cpp:179
+#: source/ui/LibraryDetail.cpp:206
 msgid "From Start"
 msgstr "Depuis le début"
 
-#: source/ui/LibraryDetail.cpp:234 source/ui/LibraryDetail.cpp:443
-#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryItems.cpp:611
-#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryScenes.cpp:113
-#: source/ui/LibraryShows.cpp:270 source/ui/MusicPlayerView.cpp:926
+#: source/ui/LibraryDetail.cpp:263 source/ui/LibraryDetail.cpp:481
+#: source/ui/LibraryFlix.cpp:266 source/ui/LibraryGuide.cpp:343
+#: source/ui/LibraryItems.cpp:611 source/ui/LibraryMusic.cpp:135
+#: source/ui/LibraryScenes.cpp:113 source/ui/LibraryShows.cpp:271
+#: source/ui/MusicPlayerView.cpp:926
 msgid "Play"
 msgstr "Lire"
 
-#: source/ui/LibraryDetail.cpp:261
+#: source/ui/LibraryDetail.cpp:290 source/ui/LibraryFlix.cpp:42
 #, c-format
 msgid "%ds"
 msgstr "%d s"
 
-#: source/ui/LibraryDetail.cpp:267 source/ui/LibraryDetail.cpp:445
-#: source/ui/LibraryShows.cpp:374 source/ui/LibrarySort.cpp:15
+#: source/ui/LibraryDetail.cpp:296 source/ui/LibraryDetail.cpp:484
+#: source/ui/LibraryFlix.cpp:45 source/ui/LibraryFlix.cpp:223
+#: source/ui/LibraryShows.cpp:376 source/ui/LibrarySort.cpp:15
 msgid "Watched"
 msgstr "Vu"
 
 #. TRANSLATORS: hours and minutes into the video, then how much of it is watched
-#: source/ui/LibraryDetail.cpp:287
+#: source/ui/LibraryDetail.cpp:316 source/ui/LibraryFlix.cpp:203
+#: source/ui/LibraryFlix.cpp:287
 #, c-format
 msgid "Resume at %dh%02d (%d%%)"
 msgstr "Reprendre à %dh%02d (%d%%)"
 
-#: source/ui/LibraryDetail.cpp:288
+#: source/ui/LibraryDetail.cpp:317 source/ui/LibraryFlix.cpp:204
+#: source/ui/LibraryFlix.cpp:288
 #, c-format
 msgid "Resume at %dmin (%d%%)"
 msgstr "Reprendre à %d min (%d%%)"
 
-#: source/ui/LibraryDetail.cpp:317
+#: source/ui/LibraryDetail.cpp:346 source/ui/LibraryFlix.cpp:334
 msgid "Read more"
 msgstr "Lire la suite"
 
-#: source/ui/LibraryDetail.cpp:327
+#: source/ui/LibraryDetail.cpp:356 source/ui/LibraryFlix.cpp:338
 msgid "Cast & crew"
 msgstr "Distribution"
 
-#: source/ui/LibraryDetail.cpp:341
+#: source/ui/LibraryDetail.cpp:370
 msgid "(director)"
 msgstr "(réalisation)"
 
-#: source/ui/LibraryDetail.cpp:406
+#: source/ui/LibraryDetail.cpp:442
 #, c-format
 msgid "%d chapters"
 msgstr "%d chapitres"
 
-#: source/ui/LibraryDetail.cpp:408 source/ui/LibraryDetail.cpp:443
+#: source/ui/LibraryDetail.cpp:444 source/ui/LibraryDetail.cpp:481
 #: source/ui/LibraryScenes.cpp:79 source/ui/LibrarySpecials.cpp:25
 msgid "Scenes"
 msgstr "Scènes"
 
-#: source/ui/LibraryDetail.cpp:422
+#: source/ui/LibraryDetail.cpp:458
 msgid "Version"
 msgstr "Version"
 
-#: source/ui/LibraryDetail.cpp:444 source/ui/LibraryShows.cpp:252
-#: source/ui/LibraryShows.cpp:271 source/ui/LibraryShows.cpp:276
+#: source/ui/LibraryDetail.cpp:480 source/ui/LibraryDetail.cpp:483
+#: source/ui/LibraryFlix.cpp:273 source/ui/LibraryShows.cpp:253
+#: source/ui/LibraryShows.cpp:272 source/ui/LibraryShows.cpp:277
 msgid "Favorite"
 msgstr "Favori"
 
-#: source/ui/LibraryDetail.cpp:444 source/ui/LibraryShows.cpp:271
-#: source/ui/LibraryShows.cpp:276
+#: source/ui/LibraryDetail.cpp:480 source/ui/LibraryDetail.cpp:483
+#: source/ui/LibraryFlix.cpp:273 source/ui/LibraryShows.cpp:272
+#: source/ui/LibraryShows.cpp:277
 msgid "Unfavorite"
 msgstr "Retirer favori"
 
-#: source/ui/LibraryDetail.cpp:445 source/ui/LibraryShows.cpp:374
+#: source/ui/LibraryDetail.cpp:484 source/ui/LibraryFlix.cpp:223
+#: source/ui/LibraryShows.cpp:376
 msgid "Unwatched"
 msgstr "Non vu"
 
 #. TRANSLATORS: an episode's page: 2 opens its series' seasons
-#: source/ui/LibraryDetail.cpp:447 source/ui/LibrarySpecials.cpp:43
+#: source/ui/LibraryDetail.cpp:486 source/ui/LibrarySpecials.cpp:43
 msgid "Extras"
 msgstr "Bonus"
 
 #. TRANSLATORS: at the bottom of a series' page: Down shows its seasons
-#: source/ui/LibraryDetail.cpp:447 source/ui/LibraryShows.cpp:243
-#: source/ui/LibraryShows.cpp:271
+#: source/ui/LibraryDetail.cpp:486 source/ui/LibraryShows.cpp:244
+#: source/ui/LibraryShows.cpp:272
 msgid "Seasons"
 msgstr "Saisons"
 
-#: source/ui/LibraryDetail.cpp:448 source/ui/SettingsView.cpp:639
+#: source/ui/LibraryDetail.cpp:487 source/ui/SettingsView.cpp:639
 msgid "Change"
 msgstr "Changer"
 
-#: source/ui/LibraryDetail.cpp:448
+#: source/ui/LibraryDetail.cpp:487
 msgid "Focus"
 msgstr "Ligne"
 
-#: source/ui/LibraryDetail.cpp:477
+#: source/ui/LibraryDetail.cpp:516
 msgid "Scroll"
 msgstr "Défiler"
 
@@ -1061,6 +1069,35 @@ msgstr "Titres"
 #: source/ui/LibraryDraw.cpp:183
 msgid "Activity"
 msgstr "Activité"
+
+#. TRANSLATORS: the Flix theme's episode card: its place in the season
+#: source/ui/LibraryFlix.cpp:181
+#, c-format
+msgid "episode %d / %d"
+msgstr "épisode %d / %d"
+
+#. TRANSLATORS: season and episode numbers before an episode's name (S1:E9)
+#: source/ui/LibraryFlix.cpp:188
+#, c-format
+msgid "S%d:E%d"
+msgstr "S%d:É%d"
+
+#: source/ui/LibraryFlix.cpp:222 source/ui/LibraryGuide.cpp:343
+#: source/ui/LibraryShows.cpp:375 source/ui/LibrarySpecials.cpp:185
+msgid "Details"
+msgstr "Détails"
+
+#: source/ui/LibraryFlix.cpp:222 source/ui/LibraryItems.cpp:604
+#: source/ui/LibraryItems.cpp:693 source/ui/LibraryMusic.cpp:135
+#: source/ui/LibraryShows.cpp:271 source/ui/LibraryShows.cpp:276
+#: source/ui/LibraryShows.cpp:375 source/ui/MusicPlayerView.cpp:926
+msgid "Shuffle"
+msgstr "Aléatoire"
+
+#. TRANSLATORS: the Flix theme's big button when the video has a resume point
+#: source/ui/LibraryFlix.cpp:266
+msgid "Resume"
+msgstr "Reprendre"
 
 #. TRANSLATORS: after the time on the 12-hour clock, keep it short
 #: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
@@ -1111,11 +1148,6 @@ msgstr "Pas d'informations sur les programmes"
 #: source/ui/LibraryGuide.cpp:330
 msgid "On now"
 msgstr "En cours"
-
-#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryShows.cpp:373
-#: source/ui/LibrarySpecials.cpp:185
-msgid "Details"
-msgstr "Détails"
 
 #: source/ui/LibraryGuide.cpp:344 source/ui/LibraryItems.cpp:612
 #: source/ui/LibraryItems.cpp:615 source/ui/LibraryItems.cpp:618
@@ -1205,13 +1237,6 @@ msgstr "En ce moment : %s"
 #, c-format
 msgid "Next: %s at %s"
 msgstr "Ensuite : %s à %s"
-
-#: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:693
-#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryShows.cpp:270
-#: source/ui/LibraryShows.cpp:275 source/ui/LibraryShows.cpp:373
-#: source/ui/MusicPlayerView.cpp:926
-msgid "Shuffle"
-msgstr "Aléatoire"
 
 #: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:680
 #: source/ui/LibraryItems.cpp:693
@@ -1308,17 +1333,17 @@ msgid "New search"
 msgstr "Nouvelle recherche"
 
 #. TRANSLATORS: under the series' poster: A on it plays the first episode
-#: source/ui/LibraryShows.cpp:191
+#: source/ui/LibraryShows.cpp:192
 msgid "Play from the start"
 msgstr "Lire depuis le début"
 
 #. TRANSLATORS: before the series' actors' names
-#: source/ui/LibraryShows.cpp:235
+#: source/ui/LibraryShows.cpp:236
 msgid "With"
 msgstr "Avec"
 
 #. TRANSLATORS: E = episode, its number in the season
-#: source/ui/LibraryShows.cpp:358
+#: source/ui/LibraryShows.cpp:360
 #, c-format
 msgid "E%02d"
 msgstr "E%02d"
@@ -1464,7 +1489,7 @@ msgstr "Bonus"
 msgid "No special features"
 msgstr "Aucun bonus"
 
-#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1025
+#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1029
 msgid "Special Features"
 msgstr "Bonus"
 
@@ -1570,19 +1595,19 @@ msgstr "MIXTE"
 msgid "MEDIA"
 msgstr "MÉDIAS"
 
-#: source/ui/LibraryView.cpp:649
+#: source/ui/LibraryView.cpp:653
 msgid "No library found"
 msgstr "Aucune médiathèque trouvée"
 
-#: source/ui/LibraryView.cpp:790
+#: source/ui/LibraryView.cpp:794
 msgid "Collections unavailable"
 msgstr "Collections indisponibles"
 
-#: source/ui/LibraryView.cpp:804 source/ui/LibraryView.cpp:817
+#: source/ui/LibraryView.cpp:808 source/ui/LibraryView.cpp:821
 msgid "Favorites unavailable"
 msgstr "Favoris indisponibles"
 
-#: source/ui/LibraryView.cpp:1552
+#: source/ui/LibraryView.cpp:1558
 msgid "Error"
 msgstr "Erreur"
 
