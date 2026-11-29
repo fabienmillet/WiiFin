@@ -902,6 +902,20 @@ int connRead(unsigned char* buf, int n) {
 }
 
 /* Case-insensitive lookup of a header value ("" if absent). */
+std::string headerValue(const char* headers, int len, const char* name);
+
+/* days since 1970-01-01 of a date (proleptic Gregorian) */
+long long daysFromCivil(int y, int m, int d) {
+    y -= m <= 2;
+    const long long era = (y >= 0 ? y : y - 399) / 400;
+    const unsigned yoe = (unsigned)(y - era * 400);
+    const unsigned doy = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + d - 1;
+    const unsigned doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    return era * 146097 + (long long)doe - 719468;
+}
+
+volatile int s_utcOffset = 0;   /* the Wii's clock minus UTC, s */
+
 std::string headerValue(const char* headers, int len, const char* name) {
     int nlen = (int)strlen(name);
     for (int i = 0; i + nlen < len; ++i) {
@@ -1021,6 +1035,8 @@ ExResult exchange(const char* req, int reqLen, const std::string& body, bool reu
             std::string te = headerValue(raw, bodyStart, "transfer-encoding");
             std::string cl = headerValue(raw, bodyStart, "content-length");
             std::string cn = headerValue(raw, bodyStart, "connection");
+            std::string dt = headerValue(raw, bodyStart, "date");
+            if (!dt.empty()) JellyfinClient::noteServerDate(dt);
             chunked    = te.find("chunked") != std::string::npos;
             contentLen = cl.empty() ? -1 : atol(cl.c_str());
             noBody     = status == 204 || status == 304 || (status >= 100 && status < 200);
@@ -1074,6 +1090,26 @@ bool JellyfinClient::recoverNetwork() {
     netRestart = true;
     startNetwork();
     return false;
+}
+
+int JellyfinClient::utcOffset() { return s_utcOffset; }
+
+/* "Thu, 27 Nov 2026 21:50:00 GMT": the Wii's clock minus that, to the
+ * quarter of an hour (time zones are, the request took a moment) */
+void JellyfinClient::noteServerDate(const std::string& httpDate)
+{
+    static const char* const MON = "janfebmaraprmayjunjulaugsepoctnovdec";
+    char mon[4] = "";
+    int d, y, hh, mm, ss;
+    if (sscanf(httpDate.c_str(), "%*3s, %d %3s %d %d:%d:%d", &d, mon, &y, &hh, &mm, &ss) != 6) return;
+    for (char& ch : mon) if (ch >= 'A' && ch <= 'Z') ch += 32;   /* headerValue may give it lower case */
+    const char* m = strstr(MON, mon);
+    if (!m || mon[0] == 0) return;
+    const long long utc = daysFromCivil(y, (int)(m - MON) / 3 + 1, d) * 86400LL + hh * 3600 + mm * 60 + ss;
+    const long long diff = (long long)time(nullptr) - utc;
+    const int q = (int)((diff >= 0 ? diff + 450 : diff - 450) / 900) * 900;
+    if (q != s_utcOffset) SYS_Report("[Clock] the Wii is UTC%+d min\n", q / 60);
+    s_utcOffset = q;
 }
 
 int JellyfinClient::request(bool tls, const std::string& host, int port,

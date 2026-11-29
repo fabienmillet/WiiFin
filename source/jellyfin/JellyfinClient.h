@@ -32,6 +32,16 @@ struct JellyfinItem {
     std::string nowPlaying;                // a TV channel's programme on now
 };
 
+/* Live TV: a programme of the guide, its times in UTC (s since 1970) */
+struct LiveProgram {
+    std::string id;
+    std::string channelId;
+    std::string name;
+    std::string episodeTitle;
+    std::string overview;
+    long long   start = 0, end = 0;
+};
+
 struct JellyfinSeason {
     std::string id;
     std::string name;
@@ -637,6 +647,15 @@ public:
     // AutoOpenLiveStream), "" when none; closed with closeLiveStream.
     std::string liveStreamId;
     bool closeLiveStream(const std::string& serverUrl, const JellyfinAuth& auth);
+    // Live TV guide: the programmes of these channels on between from and to
+    // (UTC s), by start; overview too when asked.  false on Plex.
+    bool getLivePrograms(const std::string& serverUrl, const JellyfinAuth& auth,
+                         const std::vector<std::string>& channelIds, long long from, long long to,
+                         bool overview, std::vector<LiveProgram>& out);
+    // The Wii's clock minus UTC (s), from the server's Date header: the Wii
+    // has no time zone, its clock is the local time.  0 until one came.
+    static int utcOffset();
+    static void noteServerDate(const std::string& httpDate);
 
     // Search items across all libraries (Movie, Series, MusicAlbum, Audio)
     bool searchItems(const std::string& serverUrl,
