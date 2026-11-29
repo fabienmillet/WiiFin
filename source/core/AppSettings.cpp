@@ -236,11 +236,11 @@ static std::string sanitizeConfigValue(const std::string& s) {
 void App::logSettings() {
     int l, t, r, b;
     Ui::safeArea(l, t, r, b);
-    SYS_Report("[Settings] ssl %d, music %d, sounds %d, quality %s, direct %d, smooth %d, "
+    SYS_Report("[Settings] ssl %d, music %d, sounds %d, quality %s, direct %d, h264 %d, smooth %d, "
                "theme %s, christmas %d, home %s, view %d, light %d, area %d,%d,%d,%d, solid %d, clock %s, language %s\n",
                jellyfinClient.sslVerify, musicEnabled, SoundFX::enabled(),
                JellyfinClient::videoQualityName(jellyfinClient.videoQuality), jellyfinClient.directPlay,
-               g_wiifin_smooth_motion, Ui::themeName(Ui::chosenTheme()), Ui::festive(),
+               jellyfinClient.transcodeH264, g_wiifin_smooth_motion, Ui::themeName(Ui::chosenTheme()), Ui::festive(),
                Ui::homeLayout() == Ui::HomeLayout::Rows ? "rows" : "grid", (int)Ui::libraryStyle(),
                (int)g_wiifin_disc_light, l, t, r, b, Ui::solidColors(), Ui::clock12h() ? "12h" : "24h",
                Lang::code(Lang::current()));
