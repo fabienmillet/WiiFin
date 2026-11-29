@@ -27,20 +27,22 @@ cfg clock_12h=0
 14500 A          High
 15000 DOWN       Direct Play
 15500 A          off
-16000 DOWN       Smooth Motion
-16500 A          off
-17000 DOWN       Disc Slot Light
+16000 DOWN       Transcode Format
+16500 A          H.264
+17000 DOWN       Smooth Motion
 17500 A          off
-18000 B          the sections
-19000 UP         View Settings
-19500 A
-20000 A          Theme: Flix (home in rows)
-20500 DOWN       Backgrounds
-21000 A          solid
-21500 B          the sections
-22500 B          leave
-24000 END
+18000 DOWN       Disc Slot Light
+18500 A          off
+19000 B          the sections
+20000 UP         View Settings
+20500 A
+21000 A          Theme: Flix (home in rows)
+21500 DOWN       Backgrounds
+22000 A          solid
+22500 B          the sections
+23500 B          leave
+25000 END
 expect logorder "[BGM] stopped" "[Sound] move"
 expect nologafter "[BGM] stopped" "[BGM] audio off"
 expect nologafter "[TOUR] t=8" "[Sound]"
-expect log [Settings] ssl 0, music 0, sounds 0, quality High, direct 0, smooth 0, theme Flix, christmas 0, home rows, view 2, light 0, area 1,0,0,0, solid 1, clock 12h
+expect log [Settings] ssl 0, music 0, sounds 0, quality High, direct 0, h264 1, smooth 0, theme Flix, christmas 0, home rows, view 2, light 0, area 1,0,0,0, solid 1, clock 12h
