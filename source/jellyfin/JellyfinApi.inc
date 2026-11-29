@@ -1827,6 +1827,65 @@ bool JellyfinClient::closeLiveStream(const std::string& serverUrl, const Jellyfi
     return status == 204 || status == 200;
 }
 
+namespace {
+/* "2026-11-27T21:00:00.0000000Z" (UTC) in s since 1970, 0 when not one */
+long long isoUtc(const std::string& t)
+{
+    int y, mo, d, h, mi, se;
+    if (sscanf(t.c_str(), "%d-%d-%dT%d:%d:%d", &y, &mo, &d, &h, &mi, &se) != 6) return 0;
+    return daysFromCivil(y, mo, d) * 86400LL + h * 3600 + mi * 60 + se;
+}
+std::string isoText(long long utc)
+{
+    time_t t = (time_t)utc;
+    struct tm g;
+    gmtime_r(&t, &g);
+    char b[32];
+    strftime(b, sizeof(b), "%Y-%m-%dT%H:%M:%SZ", &g);
+    return b;
+}
+} // namespace
+
+bool JellyfinClient::getLivePrograms(const std::string& serverUrl, const JellyfinAuth& auth,
+                                     const std::vector<std::string>& channelIds, long long from, long long to,
+                                     bool overview, std::vector<LiveProgram>& out)
+{
+    out.clear();
+    if (channelIds.empty() || isPlex(serverUrl)) return false;
+    std::string ids;
+    for (const std::string& c : channelIds) { if (!ids.empty()) ids += ","; ids += c; }
+    std::string url = serverUrl + "/LiveTv/Programs?UserId=" + auth.userId + "&ChannelIds=" + ids +
+                      "&MinEndDate=" + isoText(from) + "&MaxStartDate=" + isoText(to) +
+                      "&SortBy=StartDate&EnableImages=false&EnableUserData=false&EnableTotalRecordCount=false" +
+                      (overview ? "&Fields=Overview" : "");
+    std::string resp;
+    int status = httpRequest(url, "GET", "", "", auth.accessToken, resp, 1024 * 1024);
+    if (status != 200) {
+        if (status >= 0) errMsg = "Guide failed (HTTP " + std::to_string(status) + ")";
+        return false;
+    }
+    size_t pos = resp.find("\"Items\":");
+    pos = resp.find('[', pos == std::string::npos ? 0 : pos);
+    if (pos == std::string::npos) return true;
+    struct Ctx { JellyfinClient* self; std::vector<LiveProgram>* out; };
+    Ctx ctx{ this, &out };
+    forEachArrayObject(resp, pos, [](const std::string& obj, void* v) {
+        Ctx* c = static_cast<Ctx*>(v);
+        LiveProgram pr;
+        pr.id           = c->self->jsonGetString(obj, "Id");
+        pr.channelId    = c->self->jsonGetString(obj, "ChannelId");
+        pr.name         = c->self->jsonGetString(obj, "Name");
+        pr.episodeTitle = c->self->jsonGetString(obj, "EpisodeTitle");
+        pr.overview     = c->self->jsonGetString(obj, "Overview");
+        pr.start        = isoUtc(c->self->jsonGetString(obj, "StartDate"));
+        pr.end          = isoUtc(c->self->jsonGetString(obj, "EndDate"));
+        if (!pr.channelId.empty() && pr.end > pr.start) c->out->push_back(pr);
+    }, &ctx);
+    SYS_Report("[LiveTv] guide: %u programme(s) for %u channel(s)\n", (unsigned)out.size(),
+               (unsigned)channelIds.size());
+    return true;
+}
+
 // Playback reporting
 // ---------------------------------------------------------------------------
 

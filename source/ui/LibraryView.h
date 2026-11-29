@@ -125,6 +125,8 @@ private:
         SpecialsReady,        // show them (LibrarySpecials.cpp)
         ScenesLoad,           // blocking: a film's or an episode's chapters and their pictures
         ScenesReady,          // show them (LibraryScenes.cpp)
+        GuideLoad,            // blocking: Live TV's channels and their programmes
+        GuideReady,           // the TV guide (LibraryGuide.cpp)
         PhotoReady,           // a photo, the folder's others with Left / Right (LibraryPhotos.cpp)
         Error
     };
@@ -476,6 +478,24 @@ private:
     void loadScenes();
     bool updateScenes(ir_t& ir, bool aPressed);
     void renderScenes(ir_t& ir);
+    /* Live TV's guide: rows the channels, the time across (LibraryGuide.cpp) */
+    std::vector<JellyfinItem>              guideChannels;
+    std::vector<std::vector<LiveProgram>>  guideProgs;     /* a row's, by start */
+    std::vector<long long>                 guideFrom, guideTo;   /* fetched (UTC), per row */
+    int       guideRow = 0, guideTop = 0, guideSel = -1;
+    long long guideStart = 0;      /* the left edge, a half hour (UTC) */
+    long long guideFocus = 0;      /* the time the selection keeps going up and down */
+    bool      guideMore = false;   /* the full text of the programme selected */
+    /* the programme after the one on now, per channel (the list) */
+    std::vector<LiveProgram>               liveNext;
+    void liveNextFetch();          /* for the channels of the list's first rows */
+    static std::string liveClock(long long utc);   /* 21:30, 9:30 PM: on the Wii's clock */
+    void freeGuide();
+    void loadGuide();
+    bool guideFetch();             /* the rows shown, over the time shown */
+    void guidePick(long long at);  /* the selection: the programme at that time */
+    bool updateGuide(ir_t& ir, bool aPressed);
+    void renderGuide(ir_t& ir);
     /* the photos of a folder, one at a time (a slideshow with A) */
     std::vector<JellyfinItem> photos;
     int            photoSel = 0;

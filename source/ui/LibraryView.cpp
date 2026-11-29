@@ -866,7 +866,11 @@ void LibraryView::loadItems() {
         std::string filter = (currentLibType == "music" ? musicFilter() : listFilter()) +
                              (sortable() ? sortQuery() : "");
         bool ok = false; std::string err;
-        runWithLoading([&]() { ok = feed.open(filter, err); });
+        liveNext.clear();
+        runWithLoading([&]() {
+            ok = feed.open(filter, err);
+            if (ok && currentLibType == "livetv") liveNextFetch();
+        });
         if (!ok) { errMsg = err; state = State::Error; return; }
         itemTotal = feed.total();
         /* a library of loose files (no album tags) has no album: opened on
@@ -1208,7 +1212,7 @@ bool LibraryView::loadingState(State s) {
     case State::TVSuggestionsLoad: case State::TVUpcomingLoad:
     case State::MusicSuggestionsLoad: case State::PlaylistsLoad:
     case State::GlobalFavoritesLoad: case State::SearchLoad: case State::SpecialsLoad:
-    case State::ScenesLoad:
+    case State::ScenesLoad: case State::GuideLoad:
         return true;
     default:
         return false;
@@ -1226,7 +1230,7 @@ unsigned LibraryView::focusKey() const {
                     resumeSel, seasonSel, episodeSel, musicTrackSel, continueSel, nextUpSel,
                     actRow, movieSuggestRow, movieSuggestContSel, movieSuggestRecSel,
                     tvSuggestRow, tvSuggestContSel, tvSuggestRecSel, tvUpcomingSel,
-                    musicSuggestSel, searchSel, specialsSel, specialsGroup,
+                    musicSuggestSel, searchSel, specialsSel, specialsGroup, guideRow, guideSel,
                     sortPanel ? 1 + sortRow : 0, sortEdit.sort, sortEdit.genre, sortEdit.show,
                     (int)browse.focusKey(), (int)catalog.focusKey() });
 }
@@ -1455,6 +1459,7 @@ bool LibraryView::updateState(ir_t& ir) {
         case State::SearchLoad:            performSearch();          return false;
         case State::SpecialsLoad:          loadSpecials();           return false;
         case State::ScenesLoad:            loadScenes();             return false;
+        case State::GuideLoad:             loadGuide();              return false;
 
         // Screens
         case State::LibsReady:             return updateHome(ir, aPressed);
@@ -1464,6 +1469,7 @@ bool LibraryView::updateState(ir_t& ir) {
         case State::SeasonsReady:          return updateSeasons(ir, aPressed);
         case State::SpecialsReady:         return updateSpecials(ir, aPressed);
         case State::ScenesReady:           return updateScenes(ir, aPressed);
+        case State::GuideReady:            return updateGuide(ir, aPressed);
         case State::PhotoReady:            return updatePhoto(ir, aPressed);
         case State::EpisodesReady:         return updateEpisodes(ir, aPressed);
         case State::MusicTracksReady:      return updateMusicTracks(ir, aPressed);
@@ -1561,6 +1567,7 @@ bool LibraryView::render(ir_t& ir) {
     case State::SeasonsReady:           renderSeasons(ir); break;
     case State::SpecialsReady:          renderSpecials(ir); break;
     case State::ScenesReady:            renderScenes(ir); break;
+    case State::GuideReady:             renderGuide(ir); break;
     case State::PhotoReady:             renderPhoto(ir); break;
     case State::EpisodesReady:          renderEpisodes(ir); break;
     case State::MusicTracksReady:       renderMusicTracks(ir); break;

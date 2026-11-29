@@ -23,20 +23,20 @@ msgstr "重試"
 #: source/core/App.cpp:94 source/core/App.cpp:470
 #: source/player/PlayerView.cpp:699 source/ui/ConnectView.cpp:601
 #: source/ui/ConnectView.cpp:703 source/ui/ConnectView.cpp:764
-#: source/ui/LibraryDetail.cpp:443 source/ui/LibraryHome.cpp:384
-#: source/ui/LibraryHome.cpp:426 source/ui/LibraryHome.cpp:493
-#: source/ui/LibraryItems.cpp:593 source/ui/LibraryItems.cpp:601
-#: source/ui/LibraryItems.cpp:670 source/ui/LibraryItems.cpp:682
-#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryPhotos.cpp:226
-#: source/ui/LibraryScenes.cpp:113 source/ui/LibrarySearch.cpp:194
-#: source/ui/LibrarySearch.cpp:264 source/ui/LibraryShows.cpp:270
-#: source/ui/LibraryShows.cpp:275 source/ui/LibraryShows.cpp:373
-#: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:333
-#: source/ui/LibrarySuggestions.cpp:360 source/ui/LibrarySuggestions.cpp:379
-#: source/ui/LibrarySuggestions.cpp:428 source/ui/LibraryView.cpp:1550
-#: source/ui/MusicPlayerView.cpp:931 source/ui/PinPad.cpp:103
-#: source/ui/ProfileView.cpp:188 source/ui/SettingsView.cpp:157
-#: source/ui/SettingsView.cpp:640
+#: source/ui/LibraryDetail.cpp:443 source/ui/LibraryGuide.cpp:343
+#: source/ui/LibraryHome.cpp:384 source/ui/LibraryHome.cpp:426
+#: source/ui/LibraryHome.cpp:493 source/ui/LibraryItems.cpp:603
+#: source/ui/LibraryItems.cpp:611 source/ui/LibraryItems.cpp:680
+#: source/ui/LibraryItems.cpp:692 source/ui/LibraryMusic.cpp:135
+#: source/ui/LibraryPhotos.cpp:226 source/ui/LibraryScenes.cpp:113
+#: source/ui/LibrarySearch.cpp:194 source/ui/LibrarySearch.cpp:264
+#: source/ui/LibraryShows.cpp:270 source/ui/LibraryShows.cpp:275
+#: source/ui/LibraryShows.cpp:373 source/ui/LibrarySpecials.cpp:185
+#: source/ui/LibrarySuggestions.cpp:333 source/ui/LibrarySuggestions.cpp:360
+#: source/ui/LibrarySuggestions.cpp:379 source/ui/LibrarySuggestions.cpp:428
+#: source/ui/LibraryView.cpp:1556 source/ui/MusicPlayerView.cpp:931
+#: source/ui/PinPad.cpp:103 source/ui/ProfileView.cpp:188
+#: source/ui/SettingsView.cpp:157 source/ui/SettingsView.cpp:640
 msgid "Back"
 msgstr "返回"
 
@@ -263,7 +263,7 @@ msgstr "字幕載入中..."
 
 #: source/core/PlaySession.cpp:242 source/core/PlaySession.cpp:273
 #: source/core/PlaySession.cpp:747 source/player/PlayerView.cpp:682
-#: source/ui/LibraryView.cpp:1514 source/ui/MusicPlayerView.cpp:911
+#: source/ui/LibraryView.cpp:1520 source/ui/MusicPlayerView.cpp:911
 msgid "Loading..."
 msgstr "載入中..."
 
@@ -423,29 +423,29 @@ msgstr "無法連上伺服器（連線逾時）"
 msgid "TLS handshake failed (network error)"
 msgstr "TLS 交握失敗（網路錯誤）"
 
-#: source/jellyfin/JellyfinClient.cpp:960
+#: source/jellyfin/JellyfinClient.cpp:974
 msgid "Failed to send request"
 msgstr "傳送請求失敗"
 
-#: source/jellyfin/JellyfinClient.cpp:1041
+#: source/jellyfin/JellyfinClient.cpp:1057
 msgid "No response from server (check server URL / port)"
 msgstr "伺服器沒有回應（請檢查伺服器URL / 連接埠）"
 
-#: source/jellyfin/JellyfinClient.cpp:1042
+#: source/jellyfin/JellyfinClient.cpp:1058
 msgid "Invalid HTTP response (server may require HTTPS)"
 msgstr "無效的HTTP回應（伺服器可能要求HTTPS）"
 
-#: source/jellyfin/JellyfinClient.cpp:1098
-#: source/jellyfin/JellyfinClient.cpp:1102
-#: source/jellyfin/JellyfinClient.cpp:1158
+#: source/jellyfin/JellyfinClient.cpp:1134
+#: source/jellyfin/JellyfinClient.cpp:1138
+#: source/jellyfin/JellyfinClient.cpp:1194
 msgid "Network lost: reconnecting..."
 msgstr "網路已中斷：正在重新連線…"
 
-#: source/jellyfin/JellyfinClient.cpp:1137
+#: source/jellyfin/JellyfinClient.cpp:1173
 msgid "Request headers too large"
 msgstr "請求標頭過大"
 
-#: source/jellyfin/JellyfinClient.cpp:1180
+#: source/jellyfin/JellyfinClient.cpp:1216
 msgid "Connection lost"
 msgstr "連線已中斷"
 
@@ -648,7 +648,7 @@ msgstr "%d集"
 msgid "%d season"
 msgstr "%d季"
 
-#: source/ui/BrowseHome.cpp:742 source/ui/LibraryItems.cpp:554
+#: source/ui/BrowseHome.cpp:742 source/ui/LibraryItems.cpp:555
 #: source/ui/LibraryShows.cpp:209
 #, c-format
 msgid "%d seasons"
@@ -679,7 +679,7 @@ msgstr "瀏覽"
 
 #: source/ui/BrowseHome.cpp:886 source/ui/BrowseHome.cpp:887
 #: source/ui/LibraryHome.cpp:330 source/ui/LibraryHome.cpp:383
-#: source/ui/LibraryItems.cpp:593 source/ui/LibrarySearch.cpp:263
+#: source/ui/LibraryItems.cpp:603 source/ui/LibrarySearch.cpp:263
 #: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:428
 #: source/ui/ProfileView.cpp:187 source/ui/SettingsView.cpp:156
 msgid "Open"
@@ -925,9 +925,9 @@ msgid "From Start"
 msgstr "從頭開始"
 
 #: source/ui/LibraryDetail.cpp:234 source/ui/LibraryDetail.cpp:443
-#: source/ui/LibraryItems.cpp:601 source/ui/LibraryMusic.cpp:135
-#: source/ui/LibraryScenes.cpp:113 source/ui/LibraryShows.cpp:270
-#: source/ui/MusicPlayerView.cpp:926
+#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryItems.cpp:611
+#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryScenes.cpp:113
+#: source/ui/LibraryShows.cpp:270 source/ui/MusicPlayerView.cpp:926
 msgid "Play"
 msgstr "播放"
 
@@ -1061,9 +1061,70 @@ msgstr "歌曲"
 msgid "Activity"
 msgstr "動態"
 
+#. TRANSLATORS: after the time on the 12-hour clock, keep it short
+#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
+msgid "AM"
+msgstr "上午"
+
+#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
+msgid "PM"
+msgstr "下午"
+
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Mon"
+msgstr "週一"
+
+#. TRANSLATORS: days of the week, abbreviated (the date under the clock)
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Sun"
+msgstr "週日"
+
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Tue"
+msgstr "週二"
+
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Wed"
+msgstr "週三"
+
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+msgid "Fri"
+msgstr "週五"
+
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+msgid "Sat"
+msgstr "週六"
+
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+msgid "Thu"
+msgstr "週四"
+
+#: source/ui/LibraryGuide.cpp:262 source/ui/LibraryItems.cpp:611
+msgid "Guide"
+msgstr "節目表"
+
+#: source/ui/LibraryGuide.cpp:310 source/ui/LibraryGuide.cpp:340
+msgid "No programme information"
+msgstr "沒有節目資訊"
+
+#: source/ui/LibraryGuide.cpp:330
+msgid "On now"
+msgstr "正在播出"
+
+#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryShows.cpp:373
+#: source/ui/LibrarySpecials.cpp:185
+msgid "Details"
+msgstr "詳情"
+
+#: source/ui/LibraryGuide.cpp:344 source/ui/LibraryItems.cpp:612
+#: source/ui/LibraryItems.cpp:615 source/ui/LibraryItems.cpp:618
+#: source/ui/LibraryScenes.cpp:114 source/ui/SettingsView.cpp:639
+msgid "Page"
+msgstr "翻頁"
+
 #: source/ui/LibraryHome.cpp:331 source/ui/LibraryHome.cpp:384
-#: source/ui/LibraryHome.cpp:426 source/ui/LibraryItems.cpp:598
-#: source/ui/LibraryItems.cpp:684 source/ui/LibrarySuggestions.cpp:334
+#: source/ui/LibraryHome.cpp:426 source/ui/LibraryItems.cpp:608
+#: source/ui/LibraryItems.cpp:694 source/ui/LibrarySuggestions.cpp:334
 #: source/ui/LibrarySuggestions.cpp:361 source/ui/LibrarySuggestions.cpp:380
 #: source/ui/LibrarySuggestions.cpp:429
 msgid "Tab"
@@ -1111,56 +1172,56 @@ msgstr "切換使用者"
 msgid "WiiFin Menu"
 msgstr "WiiFin 選單"
 
-#: source/ui/LibraryItems.cpp:481
+#: source/ui/LibraryItems.cpp:482
 msgid "This library is empty"
 msgstr "此媒體庫是空的"
 
-#: source/ui/LibraryItems.cpp:519
+#: source/ui/LibraryItems.cpp:520
 msgid "COLLECTION"
 msgstr "合集"
 
-#: source/ui/LibraryItems.cpp:519 source/ui/LibrarySearch.cpp:234
+#: source/ui/LibraryItems.cpp:520 source/ui/LibrarySearch.cpp:234
 #: source/ui/LibraryView.cpp:106
 msgid "SERIES"
 msgstr "影集"
 
-#: source/ui/LibraryItems.cpp:520
+#: source/ui/LibraryItems.cpp:521
 msgid "FOLDER"
 msgstr "資料夾"
 
-#: source/ui/LibraryItems.cpp:552
+#: source/ui/LibraryItems.cpp:553
 msgid "1 season"
 msgstr "1季"
 
 #. TRANSLATORS: under a TV channel's name: the programme on now
-#: source/ui/LibraryItems.cpp:565
+#: source/ui/LibraryItems.cpp:566
 #, c-format
 msgid "Now: %s"
 msgstr "正在播出：%s"
 
-#: source/ui/LibraryItems.cpp:594 source/ui/LibraryItems.cpp:683
+#. TRANSLATORS: under "Now:" for a TV channel: the next programme, its start time
+#: source/ui/LibraryItems.cpp:573
+#, c-format
+msgid "Next: %s at %s"
+msgstr "下一個：%s（%s）"
+
+#: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:693
 #: source/ui/LibraryMusic.cpp:135 source/ui/LibraryShows.cpp:270
 #: source/ui/LibraryShows.cpp:275 source/ui/LibraryShows.cpp:373
 #: source/ui/MusicPlayerView.cpp:926
 msgid "Shuffle"
 msgstr "隨機播放"
 
-#: source/ui/LibraryItems.cpp:594 source/ui/LibraryItems.cpp:670
-#: source/ui/LibraryItems.cpp:683
+#: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:680
+#: source/ui/LibraryItems.cpp:693
 msgid "Sort"
 msgstr "排序"
 
-#: source/ui/LibraryItems.cpp:598 source/ui/LibraryItems.cpp:608
+#: source/ui/LibraryItems.cpp:608 source/ui/LibraryItems.cpp:618
 msgid "A-Z"
 msgstr "A-Z"
 
-#: source/ui/LibraryItems.cpp:602 source/ui/LibraryItems.cpp:605
-#: source/ui/LibraryItems.cpp:608 source/ui/LibraryScenes.cpp:114
-#: source/ui/SettingsView.cpp:639
-msgid "Page"
-msgstr "翻頁"
-
-#: source/ui/LibraryItems.cpp:672
+#: source/ui/LibraryItems.cpp:682
 #, c-format
 msgid "Page %d / %d"
 msgstr "%d / %d 頁"
@@ -1260,10 +1321,6 @@ msgstr "主演"
 #, c-format
 msgid "E%02d"
 msgstr "E%02d"
-
-#: source/ui/LibraryShows.cpp:373 source/ui/LibrarySpecials.cpp:185
-msgid "Details"
-msgstr "詳情"
 
 #: source/ui/LibrarySort.cpp:14
 msgid "Date added"
@@ -1406,7 +1463,7 @@ msgstr "花絮"
 msgid "No special features"
 msgstr "沒有特別花絮"
 
-#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1021
+#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1025
 msgid "Special Features"
 msgstr "特別花絮"
 
@@ -1524,7 +1581,7 @@ msgstr "無法使用合集"
 msgid "Favorites unavailable"
 msgstr "無法使用我的最愛"
 
-#: source/ui/LibraryView.cpp:1546
+#: source/ui/LibraryView.cpp:1552
 msgid "Error"
 msgstr "錯誤"
 
@@ -2089,44 +2146,6 @@ msgstr "Sushi"
 #: source/ui/Ui.cpp:136
 msgid "Light"
 msgstr "淺色"
-
-#: source/ui/Ui.cpp:672
-msgid "Mon"
-msgstr "週一"
-
-#. TRANSLATORS: days of the week, abbreviated (the date under the clock)
-#: source/ui/Ui.cpp:672
-msgid "Sun"
-msgstr "週日"
-
-#: source/ui/Ui.cpp:672
-msgid "Tue"
-msgstr "週二"
-
-#: source/ui/Ui.cpp:672
-msgid "Wed"
-msgstr "週三"
-
-#: source/ui/Ui.cpp:673
-msgid "Fri"
-msgstr "週五"
-
-#: source/ui/Ui.cpp:673
-msgid "Sat"
-msgstr "週六"
-
-#: source/ui/Ui.cpp:673
-msgid "Thu"
-msgstr "週四"
-
-#. TRANSLATORS: after the time on the 12-hour clock, keep it short
-#: source/ui/Ui.cpp:679
-msgid "AM"
-msgstr "上午"
-
-#: source/ui/Ui.cpp:679
-msgid "PM"
-msgstr "下午"
 
 #. TRANSLATORS: heading of a message sent from the server's dashboard without one
 #: source/ui/Ui.cpp:1004

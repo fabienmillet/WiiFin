@@ -24,20 +24,20 @@ msgstr ""
 #: source/core/App.cpp:94 source/core/App.cpp:470
 #: source/player/PlayerView.cpp:699 source/ui/ConnectView.cpp:601
 #: source/ui/ConnectView.cpp:703 source/ui/ConnectView.cpp:764
-#: source/ui/LibraryDetail.cpp:443 source/ui/LibraryHome.cpp:384
-#: source/ui/LibraryHome.cpp:426 source/ui/LibraryHome.cpp:493
-#: source/ui/LibraryItems.cpp:593 source/ui/LibraryItems.cpp:601
-#: source/ui/LibraryItems.cpp:670 source/ui/LibraryItems.cpp:682
-#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryPhotos.cpp:226
-#: source/ui/LibraryScenes.cpp:113 source/ui/LibrarySearch.cpp:194
-#: source/ui/LibrarySearch.cpp:264 source/ui/LibraryShows.cpp:270
-#: source/ui/LibraryShows.cpp:275 source/ui/LibraryShows.cpp:373
-#: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:333
-#: source/ui/LibrarySuggestions.cpp:360 source/ui/LibrarySuggestions.cpp:379
-#: source/ui/LibrarySuggestions.cpp:428 source/ui/LibraryView.cpp:1550
-#: source/ui/MusicPlayerView.cpp:931 source/ui/PinPad.cpp:103
-#: source/ui/ProfileView.cpp:188 source/ui/SettingsView.cpp:157
-#: source/ui/SettingsView.cpp:640
+#: source/ui/LibraryDetail.cpp:443 source/ui/LibraryGuide.cpp:343
+#: source/ui/LibraryHome.cpp:384 source/ui/LibraryHome.cpp:426
+#: source/ui/LibraryHome.cpp:493 source/ui/LibraryItems.cpp:603
+#: source/ui/LibraryItems.cpp:611 source/ui/LibraryItems.cpp:680
+#: source/ui/LibraryItems.cpp:692 source/ui/LibraryMusic.cpp:135
+#: source/ui/LibraryPhotos.cpp:226 source/ui/LibraryScenes.cpp:113
+#: source/ui/LibrarySearch.cpp:194 source/ui/LibrarySearch.cpp:264
+#: source/ui/LibraryShows.cpp:270 source/ui/LibraryShows.cpp:275
+#: source/ui/LibraryShows.cpp:373 source/ui/LibrarySpecials.cpp:185
+#: source/ui/LibrarySuggestions.cpp:333 source/ui/LibrarySuggestions.cpp:360
+#: source/ui/LibrarySuggestions.cpp:379 source/ui/LibrarySuggestions.cpp:428
+#: source/ui/LibraryView.cpp:1556 source/ui/MusicPlayerView.cpp:931
+#: source/ui/PinPad.cpp:103 source/ui/ProfileView.cpp:188
+#: source/ui/SettingsView.cpp:157 source/ui/SettingsView.cpp:640
 msgid "Back"
 msgstr ""
 
@@ -264,7 +264,7 @@ msgstr ""
 
 #: source/core/PlaySession.cpp:242 source/core/PlaySession.cpp:273
 #: source/core/PlaySession.cpp:747 source/player/PlayerView.cpp:682
-#: source/ui/LibraryView.cpp:1514 source/ui/MusicPlayerView.cpp:911
+#: source/ui/LibraryView.cpp:1520 source/ui/MusicPlayerView.cpp:911
 msgid "Loading..."
 msgstr ""
 
@@ -424,29 +424,29 @@ msgstr ""
 msgid "TLS handshake failed (network error)"
 msgstr ""
 
-#: source/jellyfin/JellyfinClient.cpp:960
+#: source/jellyfin/JellyfinClient.cpp:974
 msgid "Failed to send request"
 msgstr ""
 
-#: source/jellyfin/JellyfinClient.cpp:1041
+#: source/jellyfin/JellyfinClient.cpp:1057
 msgid "No response from server (check server URL / port)"
 msgstr ""
 
-#: source/jellyfin/JellyfinClient.cpp:1042
+#: source/jellyfin/JellyfinClient.cpp:1058
 msgid "Invalid HTTP response (server may require HTTPS)"
 msgstr ""
 
-#: source/jellyfin/JellyfinClient.cpp:1098
-#: source/jellyfin/JellyfinClient.cpp:1102
-#: source/jellyfin/JellyfinClient.cpp:1158
+#: source/jellyfin/JellyfinClient.cpp:1134
+#: source/jellyfin/JellyfinClient.cpp:1138
+#: source/jellyfin/JellyfinClient.cpp:1194
 msgid "Network lost: reconnecting..."
 msgstr ""
 
-#: source/jellyfin/JellyfinClient.cpp:1137
+#: source/jellyfin/JellyfinClient.cpp:1173
 msgid "Request headers too large"
 msgstr ""
 
-#: source/jellyfin/JellyfinClient.cpp:1180
+#: source/jellyfin/JellyfinClient.cpp:1216
 msgid "Connection lost"
 msgstr ""
 
@@ -649,7 +649,7 @@ msgstr ""
 msgid "%d season"
 msgstr ""
 
-#: source/ui/BrowseHome.cpp:742 source/ui/LibraryItems.cpp:554
+#: source/ui/BrowseHome.cpp:742 source/ui/LibraryItems.cpp:555
 #: source/ui/LibraryShows.cpp:209
 #, c-format
 msgid "%d seasons"
@@ -680,7 +680,7 @@ msgstr ""
 
 #: source/ui/BrowseHome.cpp:886 source/ui/BrowseHome.cpp:887
 #: source/ui/LibraryHome.cpp:330 source/ui/LibraryHome.cpp:383
-#: source/ui/LibraryItems.cpp:593 source/ui/LibrarySearch.cpp:263
+#: source/ui/LibraryItems.cpp:603 source/ui/LibrarySearch.cpp:263
 #: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:428
 #: source/ui/ProfileView.cpp:187 source/ui/SettingsView.cpp:156
 msgid "Open"
@@ -926,9 +926,9 @@ msgid "From Start"
 msgstr ""
 
 #: source/ui/LibraryDetail.cpp:234 source/ui/LibraryDetail.cpp:443
-#: source/ui/LibraryItems.cpp:601 source/ui/LibraryMusic.cpp:135
-#: source/ui/LibraryScenes.cpp:113 source/ui/LibraryShows.cpp:270
-#: source/ui/MusicPlayerView.cpp:926
+#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryItems.cpp:611
+#: source/ui/LibraryMusic.cpp:135 source/ui/LibraryScenes.cpp:113
+#: source/ui/LibraryShows.cpp:270 source/ui/MusicPlayerView.cpp:926
 msgid "Play"
 msgstr ""
 
@@ -1062,9 +1062,70 @@ msgstr ""
 msgid "Activity"
 msgstr ""
 
+#. TRANSLATORS: after the time on the 12-hour clock, keep it short
+#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
+msgid "AM"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
+msgid "PM"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Mon"
+msgstr ""
+
+#. TRANSLATORS: days of the week, abbreviated (the date under the clock)
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Sun"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Tue"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+msgid "Wed"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+msgid "Fri"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+msgid "Sat"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+msgid "Thu"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:262 source/ui/LibraryItems.cpp:611
+msgid "Guide"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:310 source/ui/LibraryGuide.cpp:340
+msgid "No programme information"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:330
+msgid "On now"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:343 source/ui/LibraryShows.cpp:373
+#: source/ui/LibrarySpecials.cpp:185
+msgid "Details"
+msgstr ""
+
+#: source/ui/LibraryGuide.cpp:344 source/ui/LibraryItems.cpp:612
+#: source/ui/LibraryItems.cpp:615 source/ui/LibraryItems.cpp:618
+#: source/ui/LibraryScenes.cpp:114 source/ui/SettingsView.cpp:639
+msgid "Page"
+msgstr ""
+
 #: source/ui/LibraryHome.cpp:331 source/ui/LibraryHome.cpp:384
-#: source/ui/LibraryHome.cpp:426 source/ui/LibraryItems.cpp:598
-#: source/ui/LibraryItems.cpp:684 source/ui/LibrarySuggestions.cpp:334
+#: source/ui/LibraryHome.cpp:426 source/ui/LibraryItems.cpp:608
+#: source/ui/LibraryItems.cpp:694 source/ui/LibrarySuggestions.cpp:334
 #: source/ui/LibrarySuggestions.cpp:361 source/ui/LibrarySuggestions.cpp:380
 #: source/ui/LibrarySuggestions.cpp:429
 msgid "Tab"
@@ -1112,56 +1173,56 @@ msgstr ""
 msgid "WiiFin Menu"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:481
+#: source/ui/LibraryItems.cpp:482
 msgid "This library is empty"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:519
+#: source/ui/LibraryItems.cpp:520
 msgid "COLLECTION"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:519 source/ui/LibrarySearch.cpp:234
+#: source/ui/LibraryItems.cpp:520 source/ui/LibrarySearch.cpp:234
 #: source/ui/LibraryView.cpp:106
 msgid "SERIES"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:520
+#: source/ui/LibraryItems.cpp:521
 msgid "FOLDER"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:552
+#: source/ui/LibraryItems.cpp:553
 msgid "1 season"
 msgstr ""
 
 #. TRANSLATORS: under a TV channel's name: the programme on now
-#: source/ui/LibraryItems.cpp:565
+#: source/ui/LibraryItems.cpp:566
 #, c-format
 msgid "Now: %s"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:594 source/ui/LibraryItems.cpp:683
+#. TRANSLATORS: under "Now:" for a TV channel: the next programme, its start time
+#: source/ui/LibraryItems.cpp:573
+#, c-format
+msgid "Next: %s at %s"
+msgstr ""
+
+#: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:693
 #: source/ui/LibraryMusic.cpp:135 source/ui/LibraryShows.cpp:270
 #: source/ui/LibraryShows.cpp:275 source/ui/LibraryShows.cpp:373
 #: source/ui/MusicPlayerView.cpp:926
 msgid "Shuffle"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:594 source/ui/LibraryItems.cpp:670
-#: source/ui/LibraryItems.cpp:683
+#: source/ui/LibraryItems.cpp:604 source/ui/LibraryItems.cpp:680
+#: source/ui/LibraryItems.cpp:693
 msgid "Sort"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:598 source/ui/LibraryItems.cpp:608
+#: source/ui/LibraryItems.cpp:608 source/ui/LibraryItems.cpp:618
 msgid "A-Z"
 msgstr ""
 
-#: source/ui/LibraryItems.cpp:602 source/ui/LibraryItems.cpp:605
-#: source/ui/LibraryItems.cpp:608 source/ui/LibraryScenes.cpp:114
-#: source/ui/SettingsView.cpp:639
-msgid "Page"
-msgstr ""
-
-#: source/ui/LibraryItems.cpp:672
+#: source/ui/LibraryItems.cpp:682
 #, c-format
 msgid "Page %d / %d"
 msgstr ""
@@ -1260,10 +1321,6 @@ msgstr ""
 #: source/ui/LibraryShows.cpp:358
 #, c-format
 msgid "E%02d"
-msgstr ""
-
-#: source/ui/LibraryShows.cpp:373 source/ui/LibrarySpecials.cpp:185
-msgid "Details"
 msgstr ""
 
 #: source/ui/LibrarySort.cpp:14
@@ -1407,7 +1464,7 @@ msgstr ""
 msgid "No special features"
 msgstr ""
 
-#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1021
+#: source/ui/LibrarySpecials.cpp:142 source/ui/LibraryView.cpp:1025
 msgid "Special Features"
 msgstr ""
 
@@ -1525,7 +1582,7 @@ msgstr ""
 msgid "Favorites unavailable"
 msgstr ""
 
-#: source/ui/LibraryView.cpp:1546
+#: source/ui/LibraryView.cpp:1552
 msgid "Error"
 msgstr ""
 
@@ -2089,44 +2146,6 @@ msgstr ""
 
 #: source/ui/Ui.cpp:136
 msgid "Light"
-msgstr ""
-
-#: source/ui/Ui.cpp:672
-msgid "Mon"
-msgstr ""
-
-#. TRANSLATORS: days of the week, abbreviated (the date under the clock)
-#: source/ui/Ui.cpp:672
-msgid "Sun"
-msgstr ""
-
-#: source/ui/Ui.cpp:672
-msgid "Tue"
-msgstr ""
-
-#: source/ui/Ui.cpp:672
-msgid "Wed"
-msgstr ""
-
-#: source/ui/Ui.cpp:673
-msgid "Fri"
-msgstr ""
-
-#: source/ui/Ui.cpp:673
-msgid "Sat"
-msgstr ""
-
-#: source/ui/Ui.cpp:673
-msgid "Thu"
-msgstr ""
-
-#. TRANSLATORS: after the time on the 12-hour clock, keep it short
-#: source/ui/Ui.cpp:679
-msgid "AM"
-msgstr ""
-
-#: source/ui/Ui.cpp:679
-msgid "PM"
 msgstr ""
 
 #. TRANSLATORS: heading of a message sent from the server's dashboard without one

@@ -166,6 +166,7 @@ bool LibraryView::updateItemList(ir_t& ir, bool aPressed) {
     /* 2: shuffle.  Music: every song (Songs tab), or the album or playlist
      * selected; a music video library: clips drawn at random */
     if (Input::is2Pressed() && !sortable()) {
+        if (currentLibType == "livetv") { state = State::GuideLoad; return false; }   /* the guide */
         if (currentLibType == "musicvideos") return startVideoShuffle();
         if (currentLibType == "music") {
             if (!inItemsDrilldown && musicTab == 4) return startMusicShuffle("", false);
@@ -565,6 +566,15 @@ void LibraryView::renderItemList(ir_t& ir) {
             snprintf(on, sizeof(on), tr("Now: %s"), selItem.nowPlaying.c_str());
             Ui::text(PX, ty + (meta[0] ? 38 : 20), fitText(font, filterDejaVu(on, 80), 13, (int)PW).c_str(),
                      13, p.accentDark);
+            for (const LiveProgram& nx : liveNext)
+                if (nx.channelId == selItem.id) {
+                    char nb[192];
+                    /* TRANSLATORS: under "Now:" for a TV channel: the next programme, its start time */
+                    snprintf(nb, sizeof(nb), tr("Next: %s at %s"), nx.name.c_str(), liveClock(nx.start).c_str());
+                    Ui::text(PX, ty + (meta[0] ? 56 : 38), fitText(font, filterDejaVu(nb, 100), 13, (int)PW).c_str(),
+                             13, p.textDim);
+                    break;
+                }
         }
         /* an album's or a song's artist: albums of the same name told apart */
         if (!selItem.artist.empty())
@@ -598,9 +608,9 @@ void LibraryView::renderItemList(ir_t& ir) {
         const Ui::Hint r[] = { { "LR", N_("A-Z") }, { "-/+", N_("Tab") } };
         Ui::footer(l, nl, az ? r : r + 1, az ? 2 : 1);
     } else if (currentLibType == "livetv") {
-        const Ui::Hint lw[] = { { "A", N_("Play") }, { "B", N_("Back") } };
+        const Ui::Hint lw[] = { { "A", N_("Play") }, { "B", N_("Back") }, { "2", N_("Guide") } };
         const Ui::Hint r[]  = { { "-/+", N_("Page") } };
-        Ui::footer(lw, 2, r, 1);
+        Ui::footer(lw, 3, r, 1);
     } else if (sortable() && listSort.sort != 0) {
         const Ui::Hint r[] = { { "-/+", N_("Page") } };
         Ui::footer(l, nl, r, 1);
