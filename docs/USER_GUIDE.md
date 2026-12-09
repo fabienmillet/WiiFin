@@ -65,7 +65,7 @@ WiiFin keeps its settings, profiles and log (`wiifin.log`, to join to a bug repo
 - The interface in the **Wii's ten languages**: English, French, German, Spanish, Italian, Dutch, Japanese, Korean, Simplified and Traditional Chinese, the Wii's own by default (French reviewed, the others waiting for native speakers: see [lang/README.md](../lang/README.md))
 - **Wii Remote** pointer (up to four), **Classic Controller**, **GameCube controller** (also through the GameCube adapter for Wii U), **Wii U Pro Controller**, **Wii U GamePad** (Virtual Console injects), **DualShock 3** (USB cable), **USB keyboard and mouse**, **USB pen tablets** and the **uDraw GameTablet**: everything works with the D-pad, no sensor bar needed (see [Controls](#-controls))
 - **Interface sounds** and **background music**, both replaceable with your own files (see [Custom sounds](#-custom-sounds))
-- On-screen keyboard; screen area calibration for TVs that crop the picture; the disc slot light can stay off
+- On-screen keyboard with a caret: 1 / 2 move it, or point at the text and press A, to fix a typo in the middle; screen area calibration for TVs that crop the picture; the disc slot light can stay off
 - Ships as a ready-to-use `.dol`, an installable `.wad` (Wii / vWii) and a Homebrew Channel package
 
 ## 🎮 Controls
@@ -84,7 +84,7 @@ The pointer is optional: every screen works with the D-pad.
 
 On-screen hints show the buttons of the controller used last (GameCube: A green, B red, L / R, Z, START).
 
-**USB keyboard**: the arrows move, Enter selects, Backspace goes back, X and Y are 1 and 2, Delete or Page Up is −, Page Down is +, Esc or Home opens the HOME menu. In a text field (sign-in, search, the on-screen keyboard) it types instead, Enter confirms and Esc goes back.
+**USB keyboard**: the arrows move, Enter selects, Backspace goes back, X and Y are 1 and 2, Delete or Page Up is −, Page Down is +, Esc or Home opens the HOME menu. In a text field (sign-in, search, the on-screen keyboard) it types instead at the caret, Left / Right, Home, End and Delete edit around it, Enter confirms and Esc goes back.
 
 **USB mouse**: the pointer; left button selects, right goes back, middle zooms the video, the wheel scrolls.
 

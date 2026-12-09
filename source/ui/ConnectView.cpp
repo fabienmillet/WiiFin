@@ -593,9 +593,9 @@ void ConnectView::renderCredentials(ir_t& ir) {
 
     if (kbActive) {
         renderVKB(ir);
-        const Ui::Hint l[] = { { "A", N_("Type") }, { "B", N_("Delete") } };
+        const Ui::Hint l[] = { { "A", N_("Type") }, { "B", N_("Delete") }, { "1/2", N_("Cursor") } };
         const Ui::Hint r[] = { { "-", N_("Shift") }, { "+!", focusedField == Field::Password ? N_("Done") : N_("Next") } };
-        Ui::footer(l, 2, r, 2);
+        Ui::footer(l, 3, r, 2);
     } else {
         const Ui::Hint l[] = { { "A", N_("Select") }, { "UD", N_("Move") } };
         const Ui::Hint r[] = { { "-/+", N_("Tabs") }, { "B", N_("Back") } };
@@ -615,12 +615,10 @@ void ConnectView::renderVKB(ir_t& ir) {
         int fi = (int)focusedField;
         const char* names[3] = { N_("Server URL"), N_("Username"), N_("Password") };
         if (fi <= 2) {
-            std::string v = fi == 2 ? std::string(fields[fi].size(), '*') : fields[fi];
-            v += "_";
-            while (v.size() > 1 && Ui::textWidth(v.c_str(), 16) > PW - 150)
-                v.erase(v.begin());
             Ui::text(PX + 16, PY + 13, tr(names[fi]), 14, Ui::pal().textDim);
-            Ui::field(PX + 110, PY + 8, PW - 122, 28, v.c_str(), 16, true);
+            Ui::field(PX + 110, PY + 8, PW - 122, 28, nullptr, 16, true);
+            kb.renderText(PX + 110 + 14, PY + 8 + (28 - 16) * 0.5f - 1, PW - 122 - 28, fields[fi], 16,
+                          Ui::pal().text, fi == 2);
         }
     }
 

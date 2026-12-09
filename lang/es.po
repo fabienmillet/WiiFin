@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WiiFin\n"
 "Report-Msgid-Bugs-To: https://github.com/fabienmillet/WiiFin/issues\n"
-"POT-Creation-Date: 2026-11-29 18:02+0100\n"
+"POT-Creation-Date: 2026-11-29 21:47+0100\n"
 "PO-Revision-Date: 2026-10-11 02:59+0200\n"
 "Last-Translator: WiiFin\n"
 "Language-Team: Spanish\n"
@@ -23,15 +23,15 @@ msgstr "Reintentar"
 
 #: source/core/App.cpp:94 source/core/App.cpp:470
 #: source/player/PlayerView.cpp:699 source/ui/ConnectView.cpp:601
-#: source/ui/ConnectView.cpp:703 source/ui/ConnectView.cpp:764
+#: source/ui/ConnectView.cpp:701 source/ui/ConnectView.cpp:762
 #: source/ui/LibraryDetail.cpp:482 source/ui/LibraryFlix.cpp:222
 #: source/ui/LibraryGuide.cpp:343 source/ui/LibraryHome.cpp:384
 #: source/ui/LibraryHome.cpp:426 source/ui/LibraryHome.cpp:493
 #: source/ui/LibraryItems.cpp:603 source/ui/LibraryItems.cpp:611
 #: source/ui/LibraryItems.cpp:680 source/ui/LibraryItems.cpp:692
 #: source/ui/LibraryMusic.cpp:135 source/ui/LibraryPhotos.cpp:226
-#: source/ui/LibraryScenes.cpp:113 source/ui/LibrarySearch.cpp:194
-#: source/ui/LibrarySearch.cpp:264 source/ui/LibraryShows.cpp:271
+#: source/ui/LibraryScenes.cpp:113 source/ui/LibrarySearch.cpp:185
+#: source/ui/LibrarySearch.cpp:256 source/ui/LibraryShows.cpp:271
 #: source/ui/LibraryShows.cpp:276 source/ui/LibraryShows.cpp:375
 #: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:333
 #: source/ui/LibrarySuggestions.cpp:360 source/ui/LibrarySuggestions.cpp:379
@@ -73,7 +73,7 @@ msgstr "Ahora no"
 
 #: source/core/App.cpp:424 source/core/App.cpp:775
 #: source/core/AppProfiles.cpp:162 source/ui/ConnectView.cpp:600
-#: source/ui/ConnectView.cpp:702 source/ui/ConnectView.cpp:763
+#: source/ui/ConnectView.cpp:700 source/ui/ConnectView.cpp:761
 #: source/ui/LibraryDetail.cpp:216 source/ui/LibraryFlix.cpp:223
 #: source/ui/LibraryHome.cpp:492 source/ui/LibraryShows.cpp:276
 #: source/ui/LibrarySuggestions.cpp:360 source/ui/MusicPlayerView.cpp:930
@@ -681,7 +681,7 @@ msgstr "Explorar"
 
 #: source/ui/BrowseHome.cpp:886 source/ui/BrowseHome.cpp:887
 #: source/ui/LibraryHome.cpp:330 source/ui/LibraryHome.cpp:383
-#: source/ui/LibraryItems.cpp:603 source/ui/LibrarySearch.cpp:263
+#: source/ui/LibraryItems.cpp:603 source/ui/LibrarySearch.cpp:255
 #: source/ui/LibrarySpecials.cpp:185 source/ui/LibrarySuggestions.cpp:428
 #: source/ui/ProfileView.cpp:187 source/ui/SettingsView.cpp:156
 msgid "Open"
@@ -689,7 +689,7 @@ msgstr "Abrir"
 
 #: source/ui/BrowseHome.cpp:886 source/ui/BrowseHome.cpp:887
 #: source/ui/LibraryHome.cpp:330 source/ui/LibrarySearch.cpp:15
-#: source/ui/LibrarySearch.cpp:169 source/ui/LibrarySearch.cpp:195
+#: source/ui/LibrarySearch.cpp:169 source/ui/LibrarySearch.cpp:187
 msgid "Search"
 msgstr "Buscar"
 
@@ -784,18 +784,22 @@ msgstr "Servidor"
 msgid "Connect"
 msgstr "Conectar"
 
-#: source/ui/ConnectView.cpp:596 source/ui/LibrarySearch.cpp:194
+#: source/ui/ConnectView.cpp:596 source/ui/LibrarySearch.cpp:186
+msgid "Cursor"
+msgstr "Cursor"
+
+#: source/ui/ConnectView.cpp:596 source/ui/LibrarySearch.cpp:185
 #: source/ui/ProfileView.cpp:179 source/ui/ProfileView.cpp:184
 #: source/ui/ProfileView.cpp:187
 msgid "Delete"
 msgstr "Borrar"
 
-#: source/ui/ConnectView.cpp:596 source/ui/LibrarySearch.cpp:194
+#: source/ui/ConnectView.cpp:596 source/ui/LibrarySearch.cpp:185
 #: source/ui/PinPad.cpp:102
 msgid "Type"
 msgstr "Escribir"
 
-#: source/ui/ConnectView.cpp:597 source/ui/LibrarySearch.cpp:195
+#: source/ui/ConnectView.cpp:597 source/ui/LibrarySearch.cpp:187
 msgid "Shift"
 msgstr "Mayús"
 
@@ -803,103 +807,103 @@ msgstr "Mayús"
 msgid "Move"
 msgstr "Mover"
 
-#: source/ui/ConnectView.cpp:601 source/ui/ConnectView.cpp:703
-#: source/ui/ConnectView.cpp:764
+#: source/ui/ConnectView.cpp:601 source/ui/ConnectView.cpp:701
+#: source/ui/ConnectView.cpp:762
 msgid "Tabs"
 msgstr "Pestañas"
 
-#: source/ui/ConnectView.cpp:661
+#: source/ui/ConnectView.cpp:659
 msgid "Sign in with a code: Quick Connect on"
 msgstr "Inicio con código: Conexión rápida en"
 
-#: source/ui/ConnectView.cpp:662
+#: source/ui/ConnectView.cpp:660
 msgid "Jellyfin, or plex.tv/link for Plex."
 msgstr "Jellyfin, o plex.tv/link para Plex."
 
-#: source/ui/ConnectView.cpp:666
+#: source/ui/ConnectView.cpp:664
 msgid "No server address: for a Plex account, WiiFin finds its server."
 msgstr "Sin dirección de servidor: con una cuenta Plex, WiiFin encuentra su servidor."
 
-#: source/ui/ConnectView.cpp:669
+#: source/ui/ConnectView.cpp:667
 #, c-format
 msgid "Server: %s"
 msgstr "Servidor: %s"
 
-#: source/ui/ConnectView.cpp:676
+#: source/ui/ConnectView.cpp:674
 msgid "Get a code"
 msgstr "Obtener un código"
 
-#: source/ui/ConnectView.cpp:681
+#: source/ui/ConnectView.cpp:679
 msgid "Enter this code in Quick Connect or at plex.tv/link:"
 msgstr "Introduce este código en Conexión rápida o en plex.tv/link:"
 
-#: source/ui/ConnectView.cpp:690
+#: source/ui/ConnectView.cpp:688
 msgid "or scan with your phone"
 msgstr "o escanéalo con tu teléfono"
 
-#: source/ui/ConnectView.cpp:692
+#: source/ui/ConnectView.cpp:690
 msgid "Waiting for approval..."
 msgstr "Esperando aprobación..."
 
-#: source/ui/ConnectView.cpp:696
+#: source/ui/ConnectView.cpp:694
 msgid "Approved! Signing in..."
 msgstr "¡Aprobado! Iniciando sesión..."
 
-#: source/ui/ConnectView.cpp:699
+#: source/ui/ConnectView.cpp:697
 msgid "Error. Press A to retry."
 msgstr "Error. Pulsa A para reintentar."
 
-#: source/ui/ConnectView.cpp:703 source/ui/LibraryDetail.cpp:216
+#: source/ui/ConnectView.cpp:701 source/ui/LibraryDetail.cpp:216
 #: source/ui/ProfileView.cpp:180 source/ui/ProfileView.cpp:184
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: source/ui/ConnectView.cpp:722
+#: source/ui/ConnectView.cpp:720
 msgid "Find Jellyfin, Emby and Plex servers on your network."
 msgstr "Busca servidores Jellyfin, Emby y Plex en tu red."
 
-#: source/ui/ConnectView.cpp:723
+#: source/ui/ConnectView.cpp:721
 msgid "The Wii must be on the same network as the server."
 msgstr "La Wii debe estar en la misma red que el servidor."
 
-#: source/ui/ConnectView.cpp:728
+#: source/ui/ConnectView.cpp:726
 msgid "Scan for Servers"
 msgstr "Buscar servidores"
 
-#: source/ui/ConnectView.cpp:733
+#: source/ui/ConnectView.cpp:731
 msgid "Scanning..."
 msgstr "Buscando..."
 
-#: source/ui/ConnectView.cpp:739
+#: source/ui/ConnectView.cpp:737
 msgid "No servers found."
 msgstr "No se encontraron servidores."
 
-#: source/ui/ConnectView.cpp:740
+#: source/ui/ConnectView.cpp:738
 msgid "Check your network and server settings, then try again."
 msgstr "Revisa tu red y tu servidor, y vuelve a intentarlo."
 
-#: source/ui/ConnectView.cpp:744
+#: source/ui/ConnectView.cpp:742
 msgid "Scan Again"
 msgstr "Buscar de nuevo"
 
-#: source/ui/ConnectView.cpp:747
+#: source/ui/ConnectView.cpp:745
 msgid "Found — select a server:"
 msgstr "Encontrados — elige un servidor:"
 
-#: source/ui/Keyboard.cpp:151
+#: source/ui/Keyboard.cpp:279
 msgid "⇧ Shift"
 msgstr "⇧ Mayús"
 
 #. TRANSLATORS: keys of the on-screen keyboard; keep the arrow in front
-#: source/ui/Keyboard.cpp:151
+#: source/ui/Keyboard.cpp:279
 msgid "⇪ Caps"
 msgstr "⇪ Bloq"
 
-#: source/ui/Keyboard.cpp:153
+#: source/ui/Keyboard.cpp:281
 msgid "Space"
 msgstr "Espacio"
 
-#: source/ui/Keyboard.cpp:154
+#: source/ui/Keyboard.cpp:282
 msgid "← Delete"
 msgstr "← Borrar"
 
@@ -1100,40 +1104,40 @@ msgid "Resume"
 msgstr "Reanudar"
 
 #. TRANSLATORS: after the time on the 12-hour clock, keep it short
-#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
+#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:684
 msgid "AM"
 msgstr "AM"
 
-#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:679
+#: source/ui/LibraryGuide.cpp:40 source/ui/Ui.cpp:684
 msgid "PM"
 msgstr "PM"
 
-#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:677
 msgid "Mon"
 msgstr "Lun"
 
 #. TRANSLATORS: days of the week, abbreviated (the date under the clock)
-#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:677
 msgid "Sun"
 msgstr "Dom"
 
-#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:677
 msgid "Tue"
 msgstr "Mar"
 
-#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:672
+#: source/ui/LibraryGuide.cpp:49 source/ui/Ui.cpp:677
 msgid "Wed"
 msgstr "Mié"
 
-#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:678
 msgid "Fri"
 msgstr "Vie"
 
-#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:678
 msgid "Sat"
 msgstr "Sáb"
 
-#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:673
+#: source/ui/LibraryGuide.cpp:50 source/ui/Ui.cpp:678
 msgid "Thu"
 msgstr "Jue"
 
@@ -1213,7 +1217,7 @@ msgstr "Esta biblioteca está vacía"
 msgid "COLLECTION"
 msgstr "COLECCIÓN"
 
-#: source/ui/LibraryItems.cpp:520 source/ui/LibrarySearch.cpp:234
+#: source/ui/LibraryItems.cpp:520 source/ui/LibrarySearch.cpp:226
 #: source/ui/LibraryView.cpp:106
 msgid "SERIES"
 msgstr "SERIE"
@@ -1280,55 +1284,55 @@ msgstr "Detener"
 msgid "Chapter %d"
 msgstr "Capítulo %d"
 
-#: source/ui/LibrarySearch.cpp:180
+#: source/ui/LibrarySearch.cpp:176
 msgid "Type a title, an actor..."
 msgstr "Un título, un actor..."
 
-#: source/ui/LibrarySearch.cpp:209
+#: source/ui/LibrarySearch.cpp:201
 #, c-format
 msgid "Results: %s"
 msgstr "Resultados: %s"
 
-#: source/ui/LibrarySearch.cpp:215
+#: source/ui/LibrarySearch.cpp:207
 msgid "No results."
 msgstr "Sin resultados."
 
 #. TRANSLATORS: type badges of the search results, 54 pixels wide: keep them short
-#: source/ui/LibrarySearch.cpp:233
+#: source/ui/LibrarySearch.cpp:225
 msgid "MOVIE"
 msgstr "PELI"
 
-#: source/ui/LibrarySearch.cpp:235
+#: source/ui/LibrarySearch.cpp:227
 msgid "EP"
 msgstr "EP"
 
-#: source/ui/LibrarySearch.cpp:236
+#: source/ui/LibrarySearch.cpp:228
 msgid "ALBUM"
 msgstr "ÁLBUM"
 
-#: source/ui/LibrarySearch.cpp:237
+#: source/ui/LibrarySearch.cpp:229
 msgid "TRACK"
 msgstr "TEMA"
 
-#: source/ui/LibrarySearch.cpp:238
+#: source/ui/LibrarySearch.cpp:230
 msgid "ARTIST"
 msgstr "ARTIS."
 
-#: source/ui/LibrarySearch.cpp:239
+#: source/ui/LibrarySearch.cpp:231
 msgid "COLLEC"
 msgstr "COLEC."
 
-#: source/ui/LibrarySearch.cpp:240
+#: source/ui/LibrarySearch.cpp:232
 msgid "LIST"
 msgstr "LISTA"
 
 #. TRANSLATORS: season and episode numbers before the episode's title
-#: source/ui/LibrarySearch.cpp:250
+#: source/ui/LibrarySearch.cpp:242
 #, c-format
 msgid "S%02dE%02d - "
 msgstr "T%02dE%02d - "
 
-#: source/ui/LibrarySearch.cpp:263
+#: source/ui/LibrarySearch.cpp:255
 msgid "New search"
 msgstr "Nueva búsqueda"
 
@@ -2174,7 +2178,7 @@ msgid "Light"
 msgstr "Claro"
 
 #. TRANSLATORS: heading of a message sent from the server's dashboard without one
-#: source/ui/Ui.cpp:1004
+#: source/ui/Ui.cpp:1009
 msgid "Message"
 msgstr "Mensaje"
 

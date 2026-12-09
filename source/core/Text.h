@@ -33,6 +33,17 @@ namespace Text {
      * where to break a line without spaces (Japanese, Chinese). */
     size_t fitBytes(GRRLIB_ttfFont* font, const char* utf8, unsigned int size, float maxW);
 
+    /* UTF-8: where the character before / after byte i starts (a caret
+     * never stops inside a character) */
+    inline size_t prevChar(const char* s, size_t i) {
+        while (i > 0 && ((unsigned char)s[--i] & 0xC0) == 0x80) {}
+        return i;
+    }
+    inline size_t nextChar(const char* s, size_t len, size_t i) {
+        if (i < len) while (++i < len && ((unsigned char)s[i] & 0xC0) == 0x80) {}
+        return i;
+    }
+
     /* After each GRRLIB_Render (the render hook): trims the cache. */
     void endFrame();
 

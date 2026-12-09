@@ -6,6 +6,7 @@
 #include "Tablet.h"
 #include "UsbKeyboard.h"
 #include "../ui/Ui.h"
+#include "../core/Text.h"
 #include <wiiuse/wpad.h>
 #include <ogc/ios.h>
 #include <ogc/pad.h>
@@ -187,6 +188,8 @@ static int  s_ds3Retry = 0;
 
 /* The typing screen asked last frame (typeInto) */
 static bool s_typing = false, s_typingAsked = false;
+/* ... with a caret: the editing keys are its own */
+static bool s_caretAsked = false;
 
 static bool s_inited = false;
 
@@ -255,6 +258,8 @@ void Input::update() {
     s_typing = s_typingAsked;
     s_typingAsked = false;
     KB_SetTyping(s_typing);
+    KB_SetEditing(s_typing && s_caretAsked);
+    s_caretAsked = false;
     KB_Update();
     if (!s_typing) { kb_key k; while (KB_Pop(&k)) {} }   /* nobody to type to */
     const u32 kDown = KB_PadDown(), kHeld = KB_PadHeld();
@@ -519,17 +524,28 @@ bool Input::isActionPressed() { return actionDown; }
 bool Input::is1Pressed()     { return buttonsDown & WPAD_BUTTON_1; }
 bool Input::is2Pressed()     { return buttonsDown & WPAD_BUTTON_2; }
 
-Input::Typed Input::typeInto(std::string& text, size_t maxLen) {
+Input::Typed Input::typeInto(std::string& text, size_t maxLen, size_t* caret) {
     s_typingAsked = true;
+    if (caret) s_caretAsked = true;
     if (!s_typing) return Typed::None;
+    size_t end = text.size();
+    size_t& at = caret ? *caret : end;     /* no caret: the end */
+    if (at > text.size()) at = text.size();
     Typed r = Typed::None;
     kb_key k;
     while (KB_Pop(&k)) {
         if (k.code == 0x28 || k.code == 0x58) { r = Typed::Enter; break; }   /* Enter */
         if (k.code == 0x2A) {                                                 /* Backspace */
-            if (!text.empty()) text.pop_back();
+            size_t p = Text::prevChar(text.c_str(), at);
+            text.erase(p, at - p); at = p;
+        } else if (caret && k.code == 0x4C) {                                 /* Delete */
+            text.erase(at, Text::nextChar(text.c_str(), text.size(), at) - at);
+        } else if (caret && k.code == 0x50) { at = Text::prevChar(text.c_str(), at);              /* Left */
+        } else if (caret && k.code == 0x4F) { at = Text::nextChar(text.c_str(), text.size(), at); /* Right */
+        } else if (caret && k.code == 0x4A) { at = 0;                                             /* Home */
+        } else if (caret && k.code == 0x4D) { at = text.size();                                   /* End */
         } else if (k.ch && text.size() < maxLen) {
-            text += k.ch;
+            text.insert(at, 1, k.ch); ++at;
         }
     }
     return r;

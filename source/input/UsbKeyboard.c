@@ -298,14 +298,18 @@ bool KB_Pop(kb_key *ev)
     return ok;
 }
 
-static bool typing;
+static bool typing, editing;
 
 void KB_SetTyping(bool on) { typing = on; }
+void KB_SetEditing(bool on) { editing = on; }
 
 /* While typing, the keys that type (and Backspace, Enter) only go to
- * KB_Pop, and Esc is B: the arrows still move around. */
+ * KB_Pop, and Esc is B: the arrows still move around, but Left and Right
+ * move a caret when there is one (editing). */
 static bool types(int k)
 {
+    if (editing && (k == 0x4A || k == 0x4C || k == 0x4D || k == 0x4F || k == 0x50))
+        return true;   /* Home, Delete, End, Right, Left: the caret's */
     return (k >= 0x04 && k <= 0x38 && k != 0x29) || (k >= 0x54 && k <= 0x63);
 }
 

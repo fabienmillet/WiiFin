@@ -39,8 +39,10 @@ bool KB_Connected(void);
  * there is none left.  Holding a key does not repeat. */
 bool KB_Pop(kb_key *ev);
 
-/* Text entry: the keys that type leave the controller layout. */
+/* Text entry: the keys that type leave the controller layout.  Editing
+ * (text with a caret): Left, Right, Home, End and Delete leave it too. */
 void KB_SetTyping(bool on);
+void KB_SetEditing(bool on);
 /* The keyboard as Wii Remote buttons (WPAD_BUTTON_*). */
 u32  KB_PadHeld(void);
 u32  KB_PadDown(void);

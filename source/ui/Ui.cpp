@@ -567,6 +567,7 @@ const char* buttonName(const char* b)
         { "-",    "-",    "L" },
         { "+",    "+",    "R" },
         { "-/+",  "-/+",  "L/R" },
+        { "1/2",  "Y/X",  "Y/X" },
         { "HOME", "HOME", "START" },
     };
     for (const auto& m : MAP)
@@ -595,11 +596,14 @@ static void buttonDisc(float cx, float cy, const char* b, u32& textColor)
     circle(cx, cy, 7.5f, fill);
 }
 
+/* "-/+", "L/R", "1/2"...: two buttons side by side */
+static bool isPair(const char* b) { return b[0] && b[1] == '/' && b[2] && !b[3]; }
+
 static float glyphWidth(const char* b)
 {
     if (!b[0]) return 0;
     if (strcmp(b, "UD") == 0 || strcmp(b, "LR") == 0) return 18;
-    if (strcmp(b, "-/+") == 0 || strcmp(b, "L/R") == 0) return 40;
+    if (isPair(b)) return 40;
     if (strlen(b) > 1) return textWidth(b, 10) + 16;   /* HOME ... */
     return 18;
 }
@@ -623,14 +627,15 @@ float hint(float x, float y, const Hint& h)
         /* plain caption */
     } else if (strcmp(b, "UD") == 0 || strcmp(b, "LR") == 0) {
         dpadGlyph(x + 9, cy, b[0] == 'U', p.text);
-    } else if (strcmp(b, "-/+") == 0 || strcmp(b, "L/R") == 0) {
+    } else if (isPair(b)) {
         /* two small buttons side by side */
         for (int i = 0; i < 2; ++i) {
             float bx = x + 9 + i * 22;
+            const char one[2] = { b[i * 2], 0 };
             buttonDisc(bx, cy, "", tc);
-            if (b[0] == 'L') glyphCentered(bx, cy - 7, i == 0 ? "L" : "R", 12, tc);
-            else if (i == 0) minusGlyph(bx, cy, tc);
-            else             plusGlyph(bx, cy, tc);
+            if      (one[0] == '-') minusGlyph(bx, cy, tc);
+            else if (one[0] == '+') plusGlyph(bx, cy, tc);
+            else glyphCentered(bx, cy - 7, one, 12, tc);
         }
     } else if (strlen(b) > 1) {
         roundRect(x, cy - 8, w, 16, 8, p.cardTop, p.cardBottom);

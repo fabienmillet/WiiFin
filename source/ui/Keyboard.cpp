@@ -3,6 +3,7 @@
 #include "../input/Input.h"
 #include "../core/SoundFX.h"
 #include "../core/Lang.h"
+#include "../core/Text.h"
 
 #include <string.h>
 #include <ogc/lwp_watchdog.h>
@@ -33,6 +34,70 @@ void Keyboard::reset()
     page = 0; shift = 0;
     selRow = 1; selCol = 0;
     flashMs = 0;
+    owner = nullptr;
+    shown.valid = false;
+}
+
+void Keyboard::syncCaret(const std::string& text)
+{
+    if (&text != owner || text.size() != ownerSize || caret > text.size()) {
+        owner = &text;
+        caret = text.size();
+        shown.view = 0;
+    }
+}
+
+void Keyboard::erasePrev(std::string& text)
+{
+    size_t p = Text::prevChar(text.c_str(), caret);
+    text.erase(p, caret - p);
+    caret = p;
+}
+
+/* What a field shows of text (masked: a '*' a character) and where the
+ * caret is in it */
+static std::string shownText(const std::string& text, bool masked, size_t caret, size_t& at)
+{
+    if (!masked) { at = caret; return text; }
+    std::string d;
+    at = 0;
+    for (size_t i = 0; i < text.size(); i = Text::nextChar(text.c_str(), text.size(), i)) {
+        if (i < caret) ++at;
+        d += '*';
+    }
+    return d;
+}
+
+static float widthOf(const std::string& s, size_t from, size_t to, int size)
+{
+    return to > from ? Ui::textWidth(s.substr(from, to - from).c_str(), size) : 0.0f;
+}
+
+bool Keyboard::caretFromPointer(const ir_t& ir, const std::string& text)
+{
+    if (!shown.valid || !ir.valid) return false;
+    if (ir.x < shown.x - 12 || ir.x > shown.x + shown.w + 12 ||
+        ir.y < shown.y - 8  || ir.y > shown.y + shown.size + 10) return false;
+    size_t dc;
+    std::string d = shownText(text, shown.masked, caret, dc);
+    const size_t view = shown.view < d.size() ? shown.view : d.size();
+    /* the gap between two characters nearest to the pointer */
+    size_t best = view;
+    float bestDist = 1e9f;
+    for (size_t i = view;; i = Text::nextChar(d.c_str(), d.size(), i)) {
+        float px = shown.x + widthOf(d, view, i, shown.size);
+        float dist = px > ir.x ? px - ir.x : ir.x - px;
+        if (dist < bestDist) { bestDist = dist; best = i; }
+        if (i >= d.size() || px > shown.x + shown.w) break;
+    }
+    if (shown.masked) {   /* best counts characters: back to bytes */
+        size_t b = 0;
+        for (size_t n = 0; n < best && b < text.size(); ++n) b = Text::nextChar(text.c_str(), text.size(), b);
+        best = b;
+    }
+    caret = best;
+    caretMs = nowMs();
+    return true;
 }
 
 Keyboard::Key Keyboard::keyAt(int row, int col) const
@@ -81,11 +146,13 @@ Keyboard::Result Keyboard::press(const Key& k, std::string& text, size_t maxLen)
         SoundFX::play(SoundFX::FX::PressKey);
         return Result::None;
     case K_SPACE:
-        if (text.size() < maxLen) text += ' ';
+        if (text.size() < maxLen) { text.insert(caret, 1, ' '); ++caret; }
+        caretMs = nowMs();
         SoundFX::play(SoundFX::FX::PressKey);
         return Result::None;
     case K_DEL:
-        if (!text.empty()) text.pop_back();
+        erasePrev(text);
+        caretMs = nowMs();
         SoundFX::play(SoundFX::FX::Backspace);
         return Result::None;
     case K_ENTER:
@@ -95,7 +162,9 @@ Keyboard::Result Keyboard::press(const Key& k, std::string& text, size_t maxLen)
     if (!k.ch || text.size() >= maxLen) return Result::None;
     char c = k.ch;
     if (shift && c >= 'a' && c <= 'z') c = (char)(c - 32);
-    text += c;
+    text.insert(caret, 1, c);
+    ++caret;
+    caretMs = nowMs();
     if (shift == 1 && page == 0 && k.ch >= 'a' && k.ch <= 'z') shift = 0;   /* one-shot */
     SoundFX::play(SoundFX::FX::PressKey);
     return Result::None;
@@ -103,11 +172,34 @@ Keyboard::Result Keyboard::press(const Key& k, std::string& text, size_t maxLen)
 
 Keyboard::Result Keyboard::update(const ir_t& ir, std::string& text, size_t maxLen)
 {
-    /* USB keyboard: typed straight in, Enter is the action key */
-    const size_t before = text.size();
-    if (Input::typeInto(text, maxLen) == Input::Typed::Enter) return Result::Enter;
+    struct Done {   /* whatever returns: the text as the caret knows it */
+        Keyboard& kb; const std::string& t;
+        ~Done() { kb.ownerSize = t.size(); }
+    } done{ *this, text };
+    syncCaret(text);
+
+    /* USB keyboard: typed straight in at the caret, Enter is the action key */
+    const size_t before = text.size(), caretBefore = caret;
+    if (Input::typeInto(text, maxLen, &caret) == Input::Typed::Enter) return Result::Enter;
     if (text.size() > before)      SoundFX::play(SoundFX::FX::PressKey);
     else if (text.size() < before) SoundFX::play(SoundFX::FX::Backspace);
+    if (text.size() != before || caret != caretBefore) caretMs = nowMs();
+
+    /* the caret: 1 / 2, or A with the pointer on the text */
+    if (Input::is1Pressed() && caret > 0) {
+        caret = Text::prevChar(text.c_str(), caret);
+        caretMs = nowMs();
+        SoundFX::play(SoundFX::FX::Select);
+    }
+    if (Input::is2Pressed() && caret < text.size()) {
+        caret = Text::nextChar(text.c_str(), text.size(), caret);
+        caretMs = nowMs();
+        SoundFX::play(SoundFX::FX::Select);
+    }
+    if (Input::isAJustPressed() && caretFromPointer(ir, text)) {
+        SoundFX::play(SoundFX::FX::Select);
+        return Result::None;
+    }
 
     /* Pointer: the highlight follows it */
     int pr, pc;
@@ -138,10 +230,46 @@ Keyboard::Result Keyboard::update(const ir_t& ir, std::string& text, size_t maxL
     if (Input::isActionPressed()) return Result::Enter;                       /* + (GameCube Z) */
     if (Input::isBackPressed()) {
         if (text.empty()) return Result::Cancel;
-        text.pop_back();
-        SoundFX::play(SoundFX::FX::Backspace);
+        if (caret > 0) {
+            erasePrev(text);
+            caretMs = nowMs();
+            SoundFX::play(SoundFX::FX::Backspace);
+        }
     }
     return Result::None;
+}
+
+void Keyboard::renderText(float x, float y, float w, const std::string& text, int size, u32 color,
+                          bool masked) const
+{
+    /* the caret update() knows, else (another text) its end */
+    const size_t c = (&text == owner && caret <= text.size()) ? caret : text.size();
+    size_t dc;
+    const std::string d = shownText(text, masked, c, dc);
+    const float room = w - 4;
+    /* scrolled to keep the caret in sight, and as little as it can */
+    size_t view = shown.valid ? (shown.view < dc ? shown.view : dc) : 0;
+    while (view < dc && widthOf(d, view, dc, size) > room) view = Text::nextChar(d.c_str(), d.size(), view);
+    while (view > 0) {   /* the end of the text in sight: no room left empty */
+        size_t p = Text::prevChar(d.c_str(), view);
+        if (widthOf(d, p, d.size(), size) > room) break;
+        view = p;
+    }
+    size_t end = view;
+    while (end < d.size()) {
+        size_t n = Text::nextChar(d.c_str(), d.size(), end);
+        if (widthOf(d, view, n, size) > room) break;
+        end = n;
+    }
+    if (end > view) Ui::text(x, y, d.substr(view, end - view).c_str(), size, color);
+
+    /* the caret: steady for a moment after it moves, then blinking */
+    const unsigned long long t = nowMs() - caretMs;
+    if (t < 500 || (t / 500) % 2 == 0)
+        Ui::roundRect(x + widthOf(d, view, dc, size), y, 2, size + 2, 1, Ui::pal().accent);
+
+    shown.x = x; shown.y = y; shown.w = w; shown.size = size;
+    shown.view = view; shown.masked = masked; shown.valid = true;
 }
 
 const char* Keyboard::label(const Key& k, char* buf) const

@@ -54,9 +54,11 @@ public:
 
     /* Text typed on the USB keyboard since the last frame, into text (at
      * most maxLen bytes).  While a screen calls this every frame, the keys
-     * that type leave the controller layout (Esc is then B). */
+     * that type leave the controller layout (Esc is then B).  With a caret
+     * (a byte offset in text), typing goes there, and the arrows Left /
+     * Right, Home, End and Delete edit around it instead of moving about. */
     enum class Typed { None, Enter };
-    static Typed typeInto(std::string& text, size_t maxLen);
+    static Typed typeInto(std::string& text, size_t maxLen, size_t* caret = nullptr);
 
     /* Buttons pressed this frame, Wii Remote bits, no repeat. */
     static u32 rawDown();

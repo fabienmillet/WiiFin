@@ -14,9 +14,11 @@
  *
  * Pointer: the highlight follows it and A types the key under it (A over
  * empty space does nothing).  D-pad: moves the highlight, A types it.
- * B deletes a character (leaves when the text is empty), - is Shift (press
- * twice for caps lock), + presses the action key.  A USB keyboard types
- * straight in (Enter is the action key, Esc is B).
+ * B deletes the character before the caret (leaves when the text is
+ * empty), - is Shift (press twice for caps lock), + presses the action key.
+ * The caret: 1 / 2 move it, A with the pointer on the text puts it there.
+ * A USB keyboard types straight in at the caret (Enter is the action key,
+ * Esc is B, the arrows Left / Right, Home, End and Delete edit).
  * ----------------------------------------------------------------------- */
 class Keyboard {
 public:
@@ -30,6 +32,13 @@ public:
     /* Edits text (at most maxLen bytes). */
     Result update(const ir_t& ir, std::string& text, size_t maxLen = 128);
     void   render(const ir_t& ir) const;
+
+    /* The edited text, drawn in its field with (x, y) its top left, at
+     * most w wide: the part around the caret, and the caret.  masked: a
+     * '*' for each character.  The next update() puts the caret where the
+     * pointer's A lands on it. */
+    void renderText(float x, float y, float w, const std::string& text, int size, u32 color,
+                    bool masked = false) const;
 
     static const int COLS = 11, ROWS = 5;
     static const int CELL_W = 46, CELL_H = 40;
@@ -49,6 +58,17 @@ private:
     mutable unsigned long long flashMs = 0;   /* key press feedback */
     int   flashRow = -1, flashCol = -1;
 
+    /* the caret: a byte offset in the text it was set for (owner, then
+     * that long); a text changed from outside gets it at its end */
+    size_t caret = 0, ownerSize = 0;
+    const std::string* owner = nullptr;
+    mutable unsigned long long caretMs = 0;   /* last move: shown, then blinking */
+    /* where renderText drew it: for the pointer */
+    mutable struct { float x, y, w; int size; size_t view; bool masked, valid; } shown{};
+
+    void syncCaret(const std::string& text);
+    bool caretFromPointer(const ir_t& ir, const std::string& text);
+    void erasePrev(std::string& text);
     Key  keyAt(int row, int col) const;               /* key covering a cell */
     bool keyUnder(const ir_t& ir, int& row, int& col) const;
     Result press(const Key& k, std::string& text, size_t maxLen);

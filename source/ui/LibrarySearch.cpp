@@ -171,19 +171,10 @@ void LibraryView::renderSearchInput(ir_t& ir) {
     // Search field: placeholder when empty, blinking caret
     {
         const float FX = 62, FY = 70, FW = 516, FH = 38;
-        bool caretOn = (ticks_to_millisecs(gettime()) / 500) % 2 == 0;
-        std::string display = searchQuery;
-        while (!display.empty() && Text::width(font, display.c_str(), 18) > (u32)(FW - 44))
-            display.erase(display.begin());
         Ui::field(FX, FY, FW, FH, nullptr, 18, true);
         if (searchQuery.empty())
             Ui::text(FX + 20, FY + 9, tr("Type a title, an actor..."), 18, Ui::alpha(p.textDim, 0.8f));
-        else
-            Ui::text(FX + 20, FY + 9, display.c_str(), 18, p.text);
-        if (caretOn) {
-            float cx = FX + 20 + (searchQuery.empty() ? 0 : Ui::textWidth(display.c_str(), 18)) + 1;
-            Ui::roundRect(cx, FY + 9, 2, 20, 1, p.accent);
-        }
+        searchKb.renderText(FX + 20, FY + 9, FW - 44, searchQuery, 18, p.text);
     }
 
     // Keyboard on its panel
@@ -191,9 +182,10 @@ void LibraryView::renderSearchInput(ir_t& ir) {
              searchKb.width() + 20, searchKb.height() + 20, 16, 0.0f);
     searchKb.render(ir);
 
-    const Ui::Hint l[] = { { "A", N_("Type") }, { "B", searchQuery.empty() ? N_("Back") : N_("Delete") } };
+    const Ui::Hint l[] = { { "A", N_("Type") }, { "B", searchQuery.empty() ? N_("Back") : N_("Delete") },
+                           { "1/2", N_("Cursor") } };
     const Ui::Hint r[] = { { "-", N_("Shift") }, { "+!", N_("Search") } };
-    Ui::footer(l, 2, r, 2);
+    Ui::footer(l, searchQuery.empty() ? 2 : 3, r, 2);
 }
 
 // ---------------------------------------------------------------
