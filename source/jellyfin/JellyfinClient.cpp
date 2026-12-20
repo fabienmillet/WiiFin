@@ -96,7 +96,7 @@ void JellyfinClient::bringUpNetwork() {
     for (int attempt = 0; attempt < 4; ++attempt) {
         char ip[16] = "", mask[16] = "";
         ret = if_config(ip, mask, nullptr, true, 20);
-        SYS_Report("[Net] attempt %d: if_config=%d ip=%s\n", attempt + 1, (int)ret, ip);
+        SYS_Report("[Net] attempt %d on IOS%d: if_config=%d ip=%s\n", attempt + 1, (int)IOS_GetVersion(), (int)ret, ip);
         if (ret >= 0 && ip[0] && strcmp(ip, "0.0.0.0") != 0) {
             localIp_   = ip;
             localMask_ = mask;
