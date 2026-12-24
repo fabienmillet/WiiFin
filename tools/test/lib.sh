@@ -23,12 +23,13 @@ dolphin_setup() {
 # dolphin_cmd <writable folder>: sets DOLPHIN, unless already set, to
 # dolphin-emu-nogui when there is one, else the Qt build (it needs a display:
 # without one run under xvfb-run), else the Flatpak, which has only the Qt
-# build and sees the host read-only (it may write <writable folder>).
+# build; it is given the host read-only (Flathub's no longer sees it by
+# itself, since December 2026) and <writable folder> to write.
 dolphin_cmd() {
     [ -n "$DOLPHIN" ] && return
     if command -v dolphin-emu-nogui >/dev/null; then DOLPHIN="dolphin-emu-nogui -p headless"
     elif command -v dolphin-emu >/dev/null; then DOLPHIN="dolphin-emu -b"
-    else DOLPHIN="flatpak run --filesystem=$1 --command=dolphin-emu org.DolphinEmu.dolphin-emu -b"
+    else DOLPHIN="flatpak run --filesystem=host:ro --filesystem=$1 --command=dolphin-emu org.DolphinEmu.dolphin-emu -b"
     fi
 }
 
