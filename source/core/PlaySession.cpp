@@ -338,12 +338,14 @@ bool runPlaySession(JellyfinClient& client,
 
         /* ---- Playback: UI and MPlayer run side by side ---- */
         bool stopRequested = false;
+        int  askedReason   = PLAYER_STOP_EOF;   /* why, once stopRequested */
         bool reachedEnd    = false;   /* the watchdog ended it at the credits */
         auto requestStop = [&](int r, const char* msg) {
             if (stopRequested) return;
             SYS_Report("[runPlay] stop (%d) at %.1f s: %s\n", r, (double)view.position(), msg);
             wii_player_request_stop(r);
             stopRequested = true;
+            askedReason   = r;
             view.setBusy(msg);
         };
         /* Watchdog: if MPlayer stops making progress near the end (or for a
@@ -469,7 +471,7 @@ bool runPlaySession(JellyfinClient& client,
                     reachedEnd = true;
                     requestStop(PLAYER_STOP_EOF, "");
                 }
-                else if (now - lastProgressMs > 20000) {
+                else if (now - lastProgressMs > (live ? 12000u : 20000u)) {
                     /* the data still comes in (or sits in the cache) while
                      * the picture does not move: not the connection */
                     unsigned long long got = g_wiifin_stream_bytes - bytesAtProgress;
@@ -477,10 +479,13 @@ bool runPlaySession(JellyfinClient& client,
                      * ago) and nothing comes any more: the connection */
                     const bool cut = g_wiifin_stream_cuts != cutsAtStart && got == 0;
                     pictureStuck = !cut && (got > 256 * 1024 || cache_fill_status >= 50.0f);
-                    SYS_Report("[runPlay] no progress for 20 s: %llu KB received meanwhile, cache %.0f%%: %s\n",
-                               got / 1024, (double)cache_fill_status,
+                    SYS_Report("[runPlay] no progress for %d s: %llu KB received meanwhile, cache %.0f%%: %s\n",
+                               live ? 12 : 20, got / 1024, (double)cache_fill_status,
                                pictureStuck ? "the picture is stuck" : "no data");
-                    requestStop(ctx.runtime > 0.0f ? PLAYER_STOP_ERROR : PLAYER_STOP_EOF,
+                    /* a channel has no runtime, but it never ends by itself:
+                     * the server's stream stalls when the programme changes
+                     * its picture size (commercials), a new one goes on */
+                    requestStop(live || ctx.runtime > 0.0f ? PLAYER_STOP_ERROR : PLAYER_STOP_EOF,
                                 pictureStuck ? N_("The picture is stuck: trying again...") : N_("Reconnecting..."));
                 }
             }
@@ -647,6 +652,9 @@ bool runPlaySession(JellyfinClient& client,
         }
         trickplay.setOnline(false, false);
         reason = wii_player_wait();
+        /* Stopped while the stream was still opening: MPlayer says it failed
+         * to open (PLAYER_STOP_ERROR), which is no reason to try again. */
+        if (stopRequested) reason = askedReason;
         s_progQuit = true;
         LWP_JoinThread(s_progThread, nullptr);
         s_progThread = LWP_THREAD_NULL;
@@ -674,6 +682,9 @@ bool runPlaySession(JellyfinClient& client,
         /* The file played well for a while and then the stream dropped: the
          * network, not the file. Pick it up again as it was, played as it is. */
         const bool playedWell = everPlayed && posSecs > startSecs + 20.0f;
+        /* A channel plays for hours: the retries are for one drop, not for
+         * every commercial break of the evening. */
+        if (live && posSecs > 60.0f) { retries = 0; stuckTries = 0; }
         /* The server refused the stream: one retry (re-encoding everything
          * after a 500, see forceReencode), not three slow ones. */
         if (how.direct && allowDirect && (reason == PLAYER_STOP_ERROR || dropped) &&
@@ -690,7 +701,9 @@ bool runPlaySession(JellyfinClient& client,
         bool stuckGiveUp = false;
         if (pictureStuck && reason == PLAYER_STOP_ERROR) {
             pictureStuck = false;
-            if (++stuckTries == 1 && (how.direct || client.effectiveQuality() > 0)) {
+            if (live) {   /* the programme changed, not too heavy: the same again */
+                stuckGiveUp = ++stuckTries > 3;
+            } else if (++stuckTries == 1 && (how.direct || client.effectiveQuality() > 0)) {
                 if (!how.direct) client.videoQuality = client.effectiveQuality() - 1;
                 SYS_Report("[runPlay] picture stuck: again %s\n", how.direct ? "transcoded" :
                            JellyfinClient::videoQualityName(client.effectiveQuality()));
